@@ -2131,6 +2131,14 @@ record BinaryVector(byte[] data) {}
 - [Adaptive-RAG: Learning When to Retrieve and Generate](https://arxiv.org/abs/2405.17083) (Jeong et al., 2024)
 - [Corrective Retrieval Augmented Generation](https://arxiv.org/abs/2401.15884) (Yan et al., 2024)
 
+## 知识库梯度下降：让「知识库结构」成为被优化的对象（2026-11-25）
+
+RAG 优化通常盯着检索器与生成器，知识库自身的组织方式（图 schema、文档的组织结构）多半靠人工设计、长期不动。[Knowledge-Base Gradient Descent](https://arxiv.org/abs/2611.34841) 提出自结构化学习：用「问题 + 期望答案」驱动知识库结构的迭代编辑——每轮先诊断当前结构下检索得到的答案与期望答案的差距，提出一次**结构性编辑**（schema 变更或知识卡重组），重建知识库后在保留问题上评估损失，下降才采纳。把编辑的损失变化表达为「选中该编辑的概率」的导数，联合编辑作为单一候选参与评估（因为它们的改动相互影响）。在研究论文 bundle 上的实验：held-out 问题上平均 Answer F1 全面高于初始结构，**每个文档的 schema 都有增益**；但人类提问上知识卡的平均 F1 反而下降——学到的结构只为「它从哪类问题学来」服务。
+
+两点工程含义：(1) 知识库结构不是一次性设计决策，可以做成「随查询分布漂移」的持续优化回路，代价是每次结构性编辑都要重建与回评；(2) **过拟合风险在结构层同样存在**——针对合成问题优化的 schema 未必迁移到真实用户问题的分布，上线前必须用真人问题做保留集验证。
+
+---
+
 **Tools**:
 - [LangGraph](https://github.com/langchain-ai/langgraph) - Agentic orchestration
 - [Microsoft GraphRAG](https://github.com/microsoft/graphrag) - Knowledge graph construction
