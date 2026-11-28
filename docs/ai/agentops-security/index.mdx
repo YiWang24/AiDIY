@@ -1186,6 +1186,12 @@ AI 监控器（flag 危险行为的分类器）通常用「攻击策略生成的
 
 > 来源：[arXiv 2611.34758](https://arxiv.org/abs/2611.34758)（2026-11-25）
 
+## T2I 模型输出带指纹：一个 ResNet-50 就能认出「哪家的图」（2026-11-25）
+
+文本生图的头部模型视觉质量趋同，但**模型特有的视觉癖好并没有消失**。[Probing Visual Idiosyncrasies in Text-to-Image Models](https://arxiv.org/abs/2611.34843) 显示：一个标准 ResNet-50 在四大开源 T2I 模型（HiDream-O1-Dev、FLUX.2-dev、HunyuanImage-3.0、Qwen-Image-2512）的 held-out 提示上做来源分类，**准确率 100%**——而人类成对判别只有 62.61%，一句提示就能提升 9 个点。这些线索不在像素表层：仅低层纹理统计就足以让轻量 MLP 追平 ResNet-50；物体布局、深度、albedo 各自携带来源信号；图像 caption 还泄露了提示词从未指定的风格与背景偏好。
+
+安全含义与模型 diff 审计互补但更「被动」：权重 diff 需要 checkpoint 访问权，而**输出指纹只看发布物**——(1) 模型溯源/合规审计多了一条低成本通道；(2) 「偏好评测假设匿名」的前提不成立，T2I Arena 类评测里人类投票可能被模型身份线索污染；(3) 生成内容的来源认定（取证、水印替代方案）可以建立在纹理统计级别。给自家部署的 T2I 模型做「输出可辨识性」基线测量，应该进入模型上线检查单。
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
