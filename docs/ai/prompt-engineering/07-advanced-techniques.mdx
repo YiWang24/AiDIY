@@ -2298,5 +2298,11 @@ Always explain your reasoning before taking action."""
 
 ---
 
+## 系统提示词集成：把 mode collapse 变成可优化的分布问题（2026-11）
+
+偏好对齐的 LLM 常见 mode collapse：输出分布收缩到一小组高奖励回答上，创意生成要求的「质量×新颖×多样」三头落空。多数测试时方法只顾多样性、不管单条回答的质量。2026 年 11 月 25 日的 [SEPO](https://arxiv.org/abs/2611.34760)（System Prompt Ensemble Optimization）把创意生成形式化为**多目标分布优化**：离线演化出一组系统提示词，在质量约束下用贪心 max-min 选出「行为上彼此不同」的成员，推理时每次回答均匀抽一条提示。四个创意任务 × 三个开源权重模型上，SEPO 在 12 个设置的 8 个中拿下质量/多样/新颖调和均值第一（没有任何基线在超过 2 个设置领先）；LLM 评判的多样性平均从 1.92 升到 3.43、新颖度从 1.00 升到 3.34，代价是质量从 3.72 降到 3.30。
+
+对提示工程的启示：**系统提示词不只调「单条回答的质量」，还可以当作战术分布来经营**——一条不改权重的推理时杠杆。注意两个边界：优化出的集成是针对「哪类创意任务」的，跨任务迁移需重验；多样性的提升明确伴随均值的少量质量让步，验收指标要用调和均值而不是单项。
+
 **Previous**: [2.5 Evaluation & Version Control](./06-evaluation-versioning.mdx) ←
 **Next**: [3.2 Multi-modal Prompting](./08-multimodal.mdx) →
