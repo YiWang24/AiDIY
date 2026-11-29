@@ -15,7 +15,7 @@ tags: [ai, daily-digest, knuth, nvidia, glm-5.4, loop-transformer, perplexity, s
 
 ## Nvidia 请回黄仁勋：先拒绝、再一致表决的两周循环
 
-黄仁勋因与一名被美国情报机构怀疑为中国从事情报工作的女性的婚外情风波辞职（中方否认）不到两周后，Nvidia 董事会周一**一致表决恢复其总裁、CEO 与董事职务**——此前董事会曾拒绝过他的复职提议，随后又「对其坦诚与领导能力感到满意」（[CNBC](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html)、[NVIDIA 新闻稿](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)；HN 新旧两轮讨论合计超 3800 分，最新一轮 1500+ 评论仍在刷新）。临时 CEO Colette Kress 回任 CFO，Bloomberg 报道提到决策过程听取了美国政府高层意见。市值最大的 AI 基础设施公司用两周时间演示了**关键人风险的真实价格**：没有继任者能被接受，治理程序可以为业务连续性让路。对把算力押注在单一供应商上的整个行业，这是一个该写进风险模型的先例。
+黄仁勋因与一名被美国情报机构怀疑为中国从事情报工作的女性的婚外情风波辞职（中方否认）不到两周后，Nvidia 董事会周一**一致表决恢复其总裁、CEO 与董事职务**——此前董事会曾拒绝过他的复职提议，随后又「对其坦诚与领导能力感到满意」（[CNBC](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html)、[NVIDIA 新闻稿](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director)；HN 新旧两轮讨论合计超 3100 分、5300+ 评论，最新一轮仍在刷新）。临时 CEO Colette Kress 回任 CFO，Bloomberg 报道提到决策过程听取了美国政府高层意见。市值最大的 AI 基础设施公司用两周时间演示了**关键人风险的真实价格**：没有继任者能被接受，治理程序可以为业务连续性让路。对把算力押注在单一供应商上的整个行业，这是一个该写进风险模型的先例。
 
 ## GLM-5.4 登顶 HN：循环架构的赌注与缺席的证据
 
