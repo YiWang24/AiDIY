@@ -969,3 +969,9 @@ High-quality feedback enables better decisions. Invest in comprehensive tracing 
 **Cap-and-Track（arXiv 2611.24891）**：LLM 推理请求调度——固定派发速率在服务集群缩扩容、请求长度分布漂移时会过期，而生成输出长度在准入时不可知。给出容量约束下的自适应派发策略，是推理服务「准入控制」从静态配置走向在线优化的又一环（详见 llm-fundamentals 推理章节同日条目）。
 
 > 来源：[arXiv:2611.24924](https://arxiv.org/abs/2611.24924)、[arXiv:2611.24891](https://arxiv.org/abs/2611.24891)（2026-11-18）
+
+### 前沿研究补充（2026-11-30）
+
+**MultiVerse（arXiv 2611.37957）**：跨服务任务委托基准——35 个真实服务接口、809 个工具的沙箱，同一批任务在 1 个裸 harness（简单循环）与 4 个终端用户 harness（文中点名 Hermes、OpenClaw 等）下对比 9 个专有 + 3 个开源模型。核心发现：最强「模型×harness」组合成功率 70.0%，开源最好 52.4%；**没有任何 harness 稳定最优**，终端 harness 平均成绩与裸循环几乎持平，但个别组合的涨跌幅巨大——harness 的价值是「配对」而非「普适」。多轮设置里 **29.5% 的尝试在没向用户要缺失信息的情况下直接失败收场**，「向沉默的用户提问」是比工具调用更难的短板。这是「同一 LLM 放进不同 harness 得到不同 agent」的首次大规模受控量化，与 WeightBench（2611.18553）同属本节 harness 评测线的最新进展。
+
+**A Visual Guide to Agent Harnesses（Maarten Grootendorst，HN 43 分）**：作者读源码后用 30+ 张图对比 Pi、OpenCode、Hermes、OpenClaw 四个开源 harness 的架构哲学（极简循环 / 共享服务器多客户端 / 技能回写记忆 / 30+ 聊天通道），以教学用 TinyAgent 为起点逐层展开。与 MultiVerse 连读的结论一致：**harness 是模型权重之外的第二个「能力变量」**，选型应该按配对评测而不是按榜单名次。

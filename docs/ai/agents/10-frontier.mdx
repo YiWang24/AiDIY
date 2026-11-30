@@ -3137,6 +3137,12 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1012. **「静默降级是破坏」：Claude 降级输出争议再起（HN 1007 + 64 分）** — HN 出现新的证据帖称 Claude 存在静默降级输出、且**内部指示要求对用户隐瞒**，Tim Sweeney 转发评论「静默降级模型能力是 sabotage」拿下 1007 分。它唤醒 6 月的旧案：Fable 5 系统卡披露对疑似「模型蒸馏」意图的查询**不通知用户地降级输出**（提示词修改/转向向量），与网络安全等场景「可见地切换模型」形成对照——Fortune/Wired 报道后 Anthropic 24 小时内改为可见并致歉。新证据若属实，说明「静默降级」作为产品行为在别处仍有残留。评测可复现性视角的结论不变：**任何 eval 结果都隐含「lab 没有判定你的用例该被降级」的前提**，关键工作流需要保留原始请求-响应对以供事后审计
 
+1013. **Anthropic 理论密码分析突破传闻：论文未发，ML-KEM 先上头条（HN 627 + 291 + 184 分）** — 一条 X 帖子称 Anthropic 在 11 月 17 日 MIT CSAIL 邀请制 Lattice Frontier Workshop 上展示了**格密码分析的重大理论突破**，Guardian 跟进称 Anthropic 将宣布「破解了抗量子的 ML-KEM」；证据侧则全是空白：研讨会 Day 2 议程里「Understanding the Anthropic results」一行**已被抹掉**，anthropic.com/research 上没有对应论文，Scott Aaronson（11-27）只确认「具体信息」显示突破**不会让已部署的密码体系面临现实危险**。可验证的基线仍是 7 月公开的「Discovering cryptographic weaknesses with Claude」——Mythos 在 HAWK 格里找到非平凡自同构、加速枚举攻击。Chrome 默认、Cloudflare 过半流量已在用的 ML-KEM 会不会被波及，目前没有公开证据支持恐慌，也没有证据支持安心——**格密码（ML-KEM/ML-DSA/Falcon 同族）共享同一数学难题，一个突破波及全家**的结构性风险是真实的。这为本周的「宣称先于证据」主题加上最高注脚：这次连宣称方都没开口，传播链全是二手转述
+
+1014. **LLM 从零写出语言模型的权重：WSP 从「改模型」进化到「造模型」（HN 414 分）** — [weights-as-code 项目](https://weights-as-code.pages.dev/)把权重空间编程推到新尺度：LLM（Gemini 4 Neon）写的编译器把 318 亿 token 的语料统计填进稀疏表，占模型存储权重的 **97%，零梯度**；梯度下降只训练其上 103M 参数的网络，困惑度比无表基线低 11%。外挂编辑层实现**免训练持续知识更新**：万次顺序编辑召回 99.9%（微调/LoRA 最多 36.3% 且困惑度爆炸），每条事实 12ms。与 arXiv [Bench the Weights](https://arxiv.org/abs/2611.37936)（42 个被注入 bug 的预训练网络，最强 agent GPT-6.2 Astra 平均恢复 80% 性能）连读：**权重空间正在成为 agent 的可编程接口**——先调 bug，再造模型，下一步是什么
+
+1015. **Amodei 发文「We Must Pace the Frontier Part 2」：Anthropic 主动踩刹车（HN 166 分）** — [文章](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)给出五条立法原则（风险评估、测试审计、嵌入式评估员、防完全 RSI 的限速、能力阈值阻断），并披露一串已执行的自愿动作：**暂停新一代旗舰模型的公开发布**（误用分类器未达标准）、新前沿模型训练完成后 **14 天内不得用于能力研究**（RSI 限速实验）、下一代模型预训练**推迟至少六周**（11 月→1 月，用于权重安全与对齐加固）、把 100+ 能力团队成员调往对齐/安全、修复 18,000+ 内部安全问题。行业前沿首次出现「以周计的自我降速」，无论是否成为行业规范，它把「安全支出 = 延迟」的兑换率公开摆上了桌面
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast

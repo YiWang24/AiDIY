@@ -1647,6 +1647,10 @@ public class BadCaseManager {
 - [ ] Iterate on retrieval/generation
 - [ ] A/B test improvements
 
+## DoorDash 解耦搜索接地（DSG）：一个 MCP 网关把检索成本降 98%（2026-11-30）
+
+DoorDash 工程博客（[HN 69 分](https://news.ycombinator.com/item?id=50703563)）披露其查询意图理解（QIU）系统的 Decoupled Search Grounding：把「推理」与「检索接地」拆开，所有 agent 走一个 **MCP 兼容的共享网关**，后端是可插拔的搜索提供商注册表（Serper/BrightData/Firecrawl/Exa/Tavily，native search 也可注册为其中之一）。三笔账：**控制**（换模型不动检索、换提供商只是配置）、**复用**（精确/语义缓存跨 workload 复利，两个 agent 问同一问题只付一次搜索）、**可观测**（成本/延迟独立计量）。最有价值的发现是「搜索诱导的冗长」：开启 native search 后，模型把证据揉进生成流，在 HotpotQA 上 **78.1% 的回答违反「只输出答案实体」的显式指令**（"Based on the search results…" 开头 245 字符），而 DSG 把证据作为结构化工具响应返回后同样的问题回三个字符「Yes」——**开搜索改变的不只是模型知道什么，还有它怎么说话**。局限同样诚实：第三方供应商定价可能改变这笔账的平衡；多跳推理受益有限，仍需迭代检索回路。对生产 RAG 的启示：接地应该是显式接口而非模型内置开关，合同校验器（contract-aware validation）应该放在网关层。
+
 ### Further Reading
 
 **Tools & Documentation**:
