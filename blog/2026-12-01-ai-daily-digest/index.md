@@ -13,7 +13,7 @@ tags: [ai, daily-digest, open-weights, inference-economics, agents, arxiv]
 
 ### Amazon 发布 Ergo：芯片与模型协同设计的开放权重 agent 模型
 
-Amazon 在 re:Invent 发布 [Ergo](https://www.aboutamazon.com/amazon-ergo)（[HN 186 分](https://news.ycombinator.com/)），这是 Peter DeSantis 去年底重组后的 AI 团队的第一个 major release。三个值得注意的点：
+Amazon 在 re:Invent 发布 [Ergo](https://www.aboutamazon.com/amazon-ergo)（HN 186 分），这是 Peter DeSantis 去年底重组后的 AI 团队的第一个 major release。三个值得注意的点：
 
 1. **开放权重 + 商用免费**：Ergo Open Weight License 允许组织运行、微调、修改和再分发，可嵌入商业产品，无许可费
 2. **芯片协同设计压成本**：Bedrock 上跑 400+ 输出 token/s，搭配 Trainium3SR（SRAM 加速输出生成）达 **2,200 token/s（约 5.5 倍）**；定价 **$1/百万 token**，缓存输入 $0.03，Bedrock 侧零数据保留
