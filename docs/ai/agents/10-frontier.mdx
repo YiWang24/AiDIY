@@ -300,6 +300,10 @@ arXiv [2611.08478](https://arxiv.org/abs/2611.08478)（Zhuang Liu 等）指出 A
 - **Thinking Machines 发布 Inkling 2 Small 与 Inkling 2 Mini**（HN 1295 分）：Inkling 2 Small 594B 总参/17B 激活，发布时闭权重、**完整权重待额外安全测试后数周内开放**；Inkling 2 Mini **26.4B 总参/3.4B 激活**，靠「中间层循环跑三遍」的 looped transformer 在 DeepSWE v1.1（48.2%）与 Vals Index v2.2（46.5%）领先全部 100B 以下开放权重模型，量化后 **5.4GB 内存可跑在笔记本上**（架构细节见 llm-fundamentals transformer-architecture 2026-11-21 条目）
 - **GPT-6.2 Astra/Sol 在 SimpleBench 翻车**（HN 144 分、91 评论）：BenchLM 综合榜 91.1 分的 Astra 在考察朴素人类推理的 SimpleBench 上远低于人类基线 83.7%——**综合能力分与「普通人的常识推理」是两个正交维度**，选型时不能拿一个榜单外推另一个场景（详见 llm-fundamentals limitations 2026-11-21 条目）
 
+### EnvOpt：agent 自我改进的闭环卡在「环境」这一环（2026-12-01）
+
+数据中心化递归自我改进（RSI）要求模型把自己的行为不断变成新训练数据，对工具使用 agent 这更难：数据是**可执行环境**，每轮都要维持「观察到的行为 → 训练意图 → 可执行实现 → 实际学习效果」的链路。arXiv [2611.41901](https://arxiv.org/abs/2611.41901)（EnvOpt）分析发现即便是强 agent 也常丢失这条链路：对模型行为理解不完整、环境实现偏离训练意图、跨轮反馈利用低效。对策是把环境演化组织在**可追溯的训练目标**周围：可追溯行为图谱暴露重复模式、迭代式环境构造忠实实现训练目标、目标条件化的上下文精炼促进反馈积累——环境生成从「一串孤立尝试」变成随目标模型变化的闭环数据改进过程。在 τ²-Bench、BFCL-v4、AppWorld 上目标模型显著提升，而朴素 RSI 基线无一致改进趋势。agentic RL 的瓶颈正从「算法」移向「数据工程」，**环境本身是被版本化管理的资产**。
+
 ---
 
 ## 10.4 Multi-Agent Research Frontiers
