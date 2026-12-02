@@ -49,6 +49,8 @@ Vectors capture semantic relationships between concepts. For example, the vector
 
 > **2026年5月更新**：IBM 发布 **Granite Embedding Multilingual R2**（Apache 2.0），基于 ModernBERT 架构的两个开源多语言嵌入模型——97M 紧凑版（MTEB Multilingual Retrieval 60.3，百 M 以下最佳）和 311M 标准版（MTEB 65.2）。支持 200+ 语言、32K token 上下文（比 R1 扩展 64 倍）、9 种编程语言的代码检索，以及 Matryoshka 维度截断。此模型填补了开源高质量多语言嵌入模型的空白。[Hugging Face Blog](https://huggingface.co/blog/ibm-granite/granite-embedding-multilingual-r2)（May 14, 2026）
 
+> **2026年12月更新**：arXiv:2612.02432 发布 **OpenEmbed**——首个**数据、代码、权重全部开放**的前沿多模态嵌入模型家族。此前的格局是：领先多模态嵌入要么只能通过闭源 API 使用（Google、Amazon、ByteDance），要么开放权重但不公开后训练数据与训练配方（Alibaba、Tencent、NVIDIA），社区始终无法完整复现。OpenEmbed 补上了这块拼图：数据配方可审计、可自行重训，嵌入层首次实现端到端可复现。对自建 RAG 的团队，这意味着嵌入环节不再依赖不可审计的黑盒 API。[arXiv:2612.02432](https://arxiv.org/abs/2612.02432)（Dec 1, 2026）
+
 ---
 
 ## Static vs. Contextual Embeddings

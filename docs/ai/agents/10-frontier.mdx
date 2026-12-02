@@ -3147,6 +3147,16 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1015. **Amodei 发文「We Must Pace the Frontier Part 2」：Anthropic 主动踩刹车（HN 166 分）** — [文章](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)给出五条立法原则（风险评估、测试审计、嵌入式评估员、防完全 RSI 的限速、能力阈值阻断），并披露一串已执行的自愿动作：**暂停新一代旗舰模型的公开发布**（误用分类器未达标准）、新前沿模型训练完成后 **14 天内不得用于能力研究**（RSI 限速实验）、下一代模型预训练**推迟至少六周**（11 月→1 月，用于权重安全与对齐加固）、把 100+ 能力团队成员调往对齐/安全、修复 18,000+ 内部安全问题。行业前沿首次出现「以周计的自我降速」，无论是否成为行业规范，它把「安全支出 = 延迟」的兑换率公开摆上了桌面
 
+1016. **arXiv 2612.02442：Freehand——「苦涩的教训」轮到 Agent Harness 头上了（2026-12-01）** — [Freehand](https://arxiv.org/abs/2612.02442) 论证主流 agent harness 把大量先验知识硬编码进流程（固定的规划步骤、手工设计的工具描述、预置的反思环节），这些设计短期有用、长期会被通用方法超越；实验显示让模型以「自由手」（freehand）方式组织自身控制流，在多类任务上追平甚至超过精心工程化的 harness。与 harness-engineering 章节的控制循环设计对照阅读：**harness 的价值正在从「替模型做决定」转向「给模型留决定空间」**，工程化投入的边际收益需要重新评估
+
+1017. **arXiv 2612.02456：知道答案在哪不够——搜索 Agent 的证据获取评估（2026-12-01）** — [Knowing Where Is Not Enough](https://arxiv.org/abs/2612.02456) 把 agentic search 拆成「发现相关来源」和「从来源获取证据」两步分别评估：端到端评测把两者混在一起，导致来源发现正确的失败被误诊。结果显示模型在**定位**与**采集**之间存在显著落差——知道该看哪个页面，不等于能从页面里拿到支撑推理的证据。对 RAG/搜索 agent 工程的启示：评测与优化都应按阶段拆分归因，而不是只看最终答案对错
+
+1018. **Google DeepMind 发布 CellGemma：面向癌症疗法发现的科学模型（HN 526 分）** — [CellGemma](https://deepmind.google/models/gemma/cellgemma/) 是专为加速新癌症疗法发现构建的模型，HN 讨论聚焦其在湿实验闭环中的定位：模型提出假设与实验设计，验证仍由实验室完成。与 AlphaFold 系列一脉相承——**基础模型正从「读文献」进入「读生命系统」**，科学发现类 agent 成为 DeepMind 的明确主线。同日 DeepMind 博客还发布了用 agent + 形式化验证发现更快量子算法的工作（HN 67 分），两件事共同指向「AI for Science」从单点突破转向方法论的规模化复用
+
+1019. **Nvidia 与 SpaceX 合作把数据中心送上天（HN 126 分 / 345 评论）** — [The Next Platform 报道](https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880)，两家计划把数据中心模块发射入轨，用真空环境+太阳能解决散热与能源约束。HN 345 条评论里怀疑声占多数：维护、辐射、延迟与发射成本都被质疑，但支持方指出这正是「算力增长撞上地面物理约束」后的合理出路。与 6 月的 Jalapeño 自研芯片、持续扩大的数据中心基建竞赛连读：**AI 算力的竞争前沿已经从芯片设计推进到部署地点本身**
+
+1020. **arXiv 2612.02432：OpenEmbed——开放数据、代码、权重的多模态嵌入家族（2026-12-01）** — [OpenEmbed](https://arxiv.org/abs/2612.02432) 指出业界领先的多模态嵌入模型要么只有闭源 API（Google/Amazon/ByteDance），要么开放权重但不公开后训练数据与配方（Alibaba/Tencent/NVIDIA），并发布了完整开放（数据+代码+权重）的前沿多模态嵌入模型家族。对 RAG 工程的意义：嵌入层首次可以做到**端到端可复现**——数据配方可审计、可自己重训，而不只是在别人训好的向量上做检索
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
