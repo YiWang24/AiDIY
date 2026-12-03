@@ -3157,6 +3157,14 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1020. **arXiv 2612.02432：OpenEmbed——开放数据、代码、权重的多模态嵌入家族（2026-12-01）** — [OpenEmbed](https://arxiv.org/abs/2612.02432) 指出业界领先的多模态嵌入模型要么只有闭源 API（Google/Amazon/ByteDance），要么开放权重但不公开后训练数据与配方（Alibaba/Tencent/NVIDIA），并发布了完整开放（数据+代码+权重）的前沿多模态嵌入模型家族。对 RAG 工程的意义：嵌入层首次可以做到**端到端可复现**——数据配方可审计、可自己重训，而不只是在别人训好的向量上做检索
 
+1021. **NSA/CISA/ONCD 联合声明 + NSA「立即转向后量子密码」建议（HN 2665 分，当日榜首）** — [NSA 官方公告](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)：前沿 AI 公司向美国政府负责任披露了「影响现用密码系统安全」的新发现，与量子威胁叠加后，NSA 建议 NSS 所有者**立即**加速迁移到 CNSA 2.0，并给出三步清单（盘点密码依赖→评估风险→分级处置）。[Cloudflare 随即宣布](https://blog.cloudflare.com/project-quantum-leap/)把「全面后量子」目标从 2029 提前到 **2027**（HN 632 分），明言「AI 加速的研究给了我们第二个、也更紧迫的理由」；Tailscale 同日发布 PQC 密钥交换（[v1.106](https://tailscale.com/blog/pqc-key-exchange)）。AI 改变的不只是攻防速度，还有底层密码学的时间表
+
+1022. **MiniMax M4 技术报告发布（HN 283 分）** — [MiniMax-M4](https://github.com/MiniMax-AI/MiniMax-M4)：开放权重的原生多模态 MoE，**2.74T 总参数 / 66B 激活 / 1M token 上下文**；两个系统级创新值得注意——MiniMax Sparse Attention 2（MSA2）+ MFlashKV 让 KV cache **运行时直接卸载到 SSD** 而不损延迟（缓解 HBM 容量约束）；RL 采用「先横向后纵向」策略——跨集群与领域专家并行训练专精模型，再用多教师 on-policy 蒸馏（MOPD）合并成单一模型。在 Ascend 950DT 上吞吐/延迟优于跑在 GB300 上的许多更小开放模型——国产算力栈的模型-硬件协同设计在展示竞争力
+
+1023. **Prelude 9B：OpenEuroLLM 的第一个模型（HN 378 分）** — [Prelude 9B](https://openeurollm.eu/blog/prelude-announcement)：欧盟资助的 OpenEuroLLM 联盟发布首个完全开放的稠密基座模型——**权重、预/后退火 checkpoint、中间 checkpoint、训练数据、配置与代码、W&B 日志、评测结果全部 Apache 2.0**。架构跟随 Qwen 3（36 层、RoPE、WSD），在欧洲超算 Leonardo 上用 1024 GPU 训了约 10T token，自训 256k SentencePiece 分词器覆盖 35 种欧洲语言（混合比 80% 英文/数学/代码 + 20% 欧洲语言），多语言基准上位居同级开放模型前列。「全开放」的标杆意义：从数据到日志每个环节都可审计、可复现
+
+1024. **Raschka 量化「开放权重到底落后多少」（HN 290 分）** — [How Far Behind Are Open-Weight Models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)：用 Artificial Analysis Progress Index v1 把 2024-05 至 2026-12 的开放权重发布与闭源前沿放到同一把尺子上，定义「发布日滞后 = 回溯到最近一个分数持平的闭源模型的日期差」。结果：旗舰开放模型发布时通常落后 **2-6 个月**——Llama 3.1 405B 落后 71 天、DeepSeek-R1 130 天、Kimi K3 95 天；截至 12-03，开放权重领头羊 Kimi K3.1 Pro（337 分）落后闭源前沿 Claude Fable 5.2（368 分）**93 天**，美国开放权重领头羊 Amazon Ergo（323 分）落后 **177 天**——中美开放权重领头羊之间也差了约 3 个月
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
