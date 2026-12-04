@@ -23,7 +23,7 @@ Alibaba Qwen 团队发布 [Qwen4-35B-A3B](https://huggingface.co/Qwen)（HN 749 
 
 ## 行业侧：企业 AI 主权与资本面
 
-Fujitsu 发布[新架构](https://global.fujitsu/en-global/pr/news/2026/12/04-02)，宣称可将 transformer 推理加速最高 10 倍，同日启动 Kozuchi Multi LLM Orchestrator 的客户 PoC——主打「私有 LLM 与外部 AI 的安全编排」，企业 AI 主权叙事继续升温。另一边，HN 上「[OpenAI Is Struggling to Raise Capital](https://futurism.com/openai-struggling-raise-capital)」（238 分）与黄仁勋出席参议院听证（674 评论）同日出现，前沿labs的资本与监管两面同时承压。
+Fujitsu 发布[新架构](https://global.fujitsu/en-global/pr/news/2026/12/04-02)，宣称可将 transformer 推理加速最高 10 倍，同日启动 Kozuchi Multi LLM Orchestrator 的客户 PoC——主打「私有 LLM 与外部 AI 的安全编排」，企业 AI 主权叙事继续升温。另一边，HN 上「[OpenAI Is Struggling to Raise Capital](https://futurism.com/openai-struggling-raise-capital)」（238 分）与黄仁勋出席参议院听证（674 评论）同日出现，前沿实验室的资本与监管两面同时承压。
 
 ## arXiv 精选
 
