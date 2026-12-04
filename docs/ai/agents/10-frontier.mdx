@@ -3165,6 +3165,16 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1024. **Raschka 量化「开放权重到底落后多少」（HN 290 分）** — [How Far Behind Are Open-Weight Models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)：用 Artificial Analysis Progress Index v1 把 2024-05 至 2026-12 的开放权重发布与闭源前沿放到同一把尺子上，定义「发布日滞后 = 回溯到最近一个分数持平的闭源模型的日期差」。结果：旗舰开放模型发布时通常落后 **2-6 个月**——Llama 3.1 405B 落后 71 天、DeepSeek-R1 130 天、Kimi K3 95 天；截至 12-03，开放权重领头羊 Kimi K3.1 Pro（337 分）落后闭源前沿 Claude Fable 5.2（368 分）**93 天**，美国开放权重领头羊 Amazon Ergo（323 分）落后 **177 天**——中美开放权重领头羊之间也差了约 3 个月
 
+1025. **Qwen4-35B-A3B：35B 总参 / 3B 激活的原生多模态 MoE 开放权重（HN 749 分）** — [Qwen4-35B-A3B](https://huggingface.co/Qwen)：阿里巴巴 Qwen 团队发布，**35B 总参数、3B 激活、1M token 原生上下文**，文本/图像/视频输入、文本输出，Apache 2.0。按 Artificial Analysis 是 **150B 参数以下最智能的模型**（Intelligence Index 领先 Inkling 2 Mini 约 5 分，Cost per Task 相近）。工程细节：提供可选 MTP 头做投机解码（`--spec-type draft-mtp`），Hugging Face 实测 Q4 量化 + 3 草稿 token 在 Apple Silicon M5 上生成提速 **22%**；`reasoning_effort` 四档可调（xhigh/high/low/off），Transformers/llama.cpp/vLLM/SGLang/MLX 日零支持。与 11-21 的 Inkling 2 Mini（26.4B/3.4B，looped transformer）连读：**小激活 MoE 正在成为「单卡可用智能」的主战场**，3B 级激活 + 1M 上下文的组合把长文档 agent 的本地部署门槛又拉低一档
+
+1026. **Axel Labs：未改动的 748B DeepSeek-V4.1-Flash 跑在一张 RTX 4090 上（HN 345 分）** — [Axel Labs 实测报告](https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090)：单张 24GB RTX 4090 + 一颗 EPYC 9534，用官方 **FP8 + MXFP4 权重原精度**（52 个文件全过 SHA-256、无重量化）跑完整 748B 模型。权重总 release 510.3GB，**468.1 GiB 驻留主机内存**承担大头，GPU 只用 22.7/24 GB；测得长生成（6,862 token）解码 **78.76 tok/s**、短 prompt 42.81 tok/s、127,993 token 检索任务 59.69 tok/s（厂商数据，附 proof packet）。关键洞察：MoE 的稀疏激活让大模型的本地部署瓶颈从「GPU 数量」移到「**内存容量与权重放置策略**」——与 12-01 的 Millie 2（177B 进手机）连读，推理系统设计正在变成存储层级换页问题
+
+1027. **arXiv 2612.06319：NoteTaker——记忆更新策略本身可以被 RL 训练（2026-12-03）** — [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319) 研究经验知识积累：把早期任务轨迹转成可复用的自由文本知识。发现现有 memory harness 的模型常记下**不可泛化的任务细节**、漏掉真正可复用的规则——所以与其手写 harness，不如**用后续任务的结果训练记忆更新策略**：NoteTaker 是一个每完成一个任务就重写持久笔记本的 9B 模型，先 SFT 教师笔记、再 RL 短任务流（每次更新只从它能影响的后续任务奖励里拿信用）。Qwen3.5-9B 执行任务、40 任务流上，平均 held-out 成功率 **33.6 → 53.8**，超过配未训练模型的大 memory harness 甚至更大的 notebook 模型，且能迁移到 held-out 工具、环境与更长任务流。分析还显示因果累积奖励比此前常用的轨迹级/下一任务奖励学得更快——**知识经常在几个任务之后才兑现**。agent 自我改进（10.3 节）里「记忆写入」这一环，第一次有了端到端可训练的方案
+
+1028. **arXiv 2612.06312：WDDQ——从零训练表达力完整的视频扩散世界模型只要 50 GPU 小时（2026-12-03）** — [Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](https://arxiv.org/abs/2612.06312)：针对「视频世界模型训练贵到开源社区只能微调」的问题，给出高效配方——高压缩潜空间自编码器 + 高保真因果扩散解码器 + 掩码预测器与扩散模型组合的 world model 架构。在 Minecraft 上从零训练**不到 50 GPU 小时**，超过既有开源模型，且不蒸馏预训练视觉编码器、不对特定场景过拟合、不使用 3D 位置等特权信息。世界模型研究的入场成本从「大集群专属」降到「单实验室可负担」，开源世界模型的迭代速度可能重演 LLM 开源阵营的追赶曲线
+
+1029. **arXiv 2612.06322：Agentic Geometric Perception——agent 用测试时计算搜索「推理流程本身」（2026-12-03）** — [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322)：3D 结构与运动恢复的现有方法（前馈、优化或混合）都在执行**预先设计好的推理流程**，遇到意外输入难以纠错。本文把「agent 动态组合工具、检查中间结果、调整策略」的范式引入几何感知：给现成的 coding agent 提供图像/视频、任务描述和既有方法作为工具，让它**为每个样本写并执行定制程序**，无需任务专属训练。12 个任务（相机/物体位姿、点跟踪、view synthesis）上，这个最简实现在 16 个基准设置中的 15 个超过最强既有方法，精度最高提升 **5.8x**。「测试时计算」的搜索空间从答案扩展到推理流程，与 10.3 节的 harness 自由化（Freehand，12-01）同向：**流程设计本身正在交给模型**
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
