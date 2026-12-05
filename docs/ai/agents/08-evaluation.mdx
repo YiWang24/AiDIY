@@ -512,6 +512,14 @@ Deep research agent 的现有基准评「报告质量」的多个维度，但回
 
 > 来源：[arXiv 2611.34920](https://arxiv.org/abs/2611.34920)（2026-11-25）
 
+### PLAIDEval：11 个指令遵循基准的公共标尺——换严尺子榜单重排（2026-12-03）
+
+arXiv [2612.06258](https://arxiv.org/abs/2612.06258)（PLAIDEval，IBM）分析了 11 个指令遵循（IF）基准：各家约束词汇与评分器互不兼容、分数无法横比；推理指令与 in-context 示例稀缺，「不可解指令」几乎缺席（无法度量过度服从）。论文把约束归一成 **78 种类型**，用合成管线生成 1450 条指令 + 配套统一验证器，分 Base / Reason / ICL / Agentic / Unsolvable 五个 split，并用 hardening filter 保难度。结果：1300 条可解项上，最强前沿模型 STRICT（通过全部验证器）只有 **0.37**，最强本地模型 0.25——同一批模型在既有 IF 基准上是 0.70-0.95；失败集中在 Reason/ICL/Agentic 这些 gap split。基准与验证器 Apache 2.0 开放（[IBM/PLAIDEval](https://github.com/IBM/PLAIDEval)）。
+
+与 FrontierHarness（11-17）、DRBench Pro（11-25）连读：**「逐条验证器全过」的 STRICT 是比常规评分严得多的尺子**，多约束复合指令 + 不可解指令分流，让指令遵循评测第一次同时度量「约束遵守」与「过度服从」。选型时凡 0.9+ 的 IF 分数，先问用的是哪把尺子。
+
+> 来源：[arXiv 2612.06258](https://arxiv.org/abs/2612.06258)（2026-12-03）
+
 ---
 
 ## 8.9 Key Takeaways

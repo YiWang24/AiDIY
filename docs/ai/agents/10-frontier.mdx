@@ -3175,6 +3175,14 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1029. **arXiv 2612.06322：Agentic Geometric Perception——agent 用测试时计算搜索「推理流程本身」（2026-12-03）** — [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322)：3D 结构与运动恢复的现有方法（前馈、优化或混合）都在执行**预先设计好的推理流程**，遇到意外输入难以纠错。本文把「agent 动态组合工具、检查中间结果、调整策略」的范式引入几何感知：给现成的 coding agent 提供图像/视频、任务描述和既有方法作为工具，让它**为每个样本写并执行定制程序**，无需任务专属训练。12 个任务（相机/物体位姿、点跟踪、view synthesis）上，这个最简实现在 16 个基准设置中的 15 个超过最强既有方法，精度最高提升 **5.8x**。「测试时计算」的搜索空间从答案扩展到推理流程，与 10.3 节的 harness 自由化（Freehand，12-01）同向：**流程设计本身正在交给模型**
 
+1030. **OpenAI「数学宣称日」：4D Poincaré 反证手稿 + 矩阵乘法论文，验证带宽没跟上（2026-12-04，HN 204/196 分）** — OpenAI 在 GitHub 发布 177 页手稿，README 开篇「我们构造光滑同调四维球面，否定光滑四维 Poincaré 猜想」。但 [AI Weekly 核查](https://aiweekly.co/alerts/openai-posts-claimed-disproof-of-smooth-4d-poincar-conjecture)发现：正文论证与 Lean 形式化用的是**不同论证路径**，Lean PR 自述「准备时未运行 Lean」；该仓库已积累 **736 篇手稿 / 376 个问题族**，全部未经同行评审；截至 12-05 无任何具名拓扑学家公开评估。同日 New Scientist 报道其矩阵乘法论文「实际解决了更难的 CS 问题」。与 HN 906 分的「AI 重新发现 NSA 2015 年已知的密码攻击」连读，结构性缺口相同：**AI 产出科学宣称的速率已超过独立验证的带宽**——「开源 + 附证明助手代码」不等于「被验证」，引用前要把形式化验证状态、独立复现当一等元数据检查
+
+1031. **Gemini 4 Neon 自报跑分领先 + 模型退役潮：API 依赖进入生命周期管理时代（2026-12-04）** — [llm-stats](https://llm-stats.com/ai-news) 报道 Google 发布 Gemini 4 Neon（$3/$15 每 1M token），官方自报分数在 10 个基准中的 8 个领先 Claude Opus 5.5 与 GPT-6.2 Sol，**256K token 之后优势最大**——注意是自报数据，尚无独立复现。另一面，OpenAI 宣布 GPT-5 与 o3 将于 **12-11 从 API 全部下线**（Claude Sonnet 4.5 已于 11 月退役），Gemini 4 Carbon/Argon 价格 12-01 **翻倍**。前沿模型「发布—提价—退役」周期已压缩到月级：构建在单一 API 上的应用要把模型版本当**依赖**管理——能力回归测试、价格监控、迁移预案缺一不可
+
+1032. **arXiv 2612.06285：FireAnt——端侧手机 agent 的效率是「环境 + agent」的联合属性（2026-12-03）** — [FireAnt](https://arxiv.org/abs/2612.06285)：现有自主手机控制研究把效率当「策略模型设计」问题，但真实应用只暴露 GUI、只能靠大视觉模型驱动。FireAnt 主张效率应从环境与 agent **联合设计**：目标应用在训练时被 mock 成轻量 FastAPI 服务，agent 只在结构化 API 上规划与行动、从不看像素；Portable Action Layer 弥合 mock 环境与真实设备的接口差异，同一策略**无需重训**即可两边部署。MobileWorld 与 MobileGym++ 上，成功率-效率曲线 Pareto 支配 GUI 基线与前沿通用模型，并在端侧内存/延迟约束下控制真实应用。与 10.6 节 computer use 连读：**绕开 GUI 而非压缩 GUI agent** 是一条被低估的效率路线
+
+1033. **arXiv 2612.06321：LRH 七分类框架——「线性表征假设」到底在断言什么（2026-12-03）** — [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321)：可解释性工作大量引用线性表征假设（LRH），但各家对「线性」「表征」的隐含定义不同，经验断言互相不可比。论文把这些断言整理成**七类**并给出判定标准：证据广泛支持**线性可解码性**，而几何、迁移、行为控制三类分歧明显；数字表征实验显示解码准确、跨 prompt 迁移、干预成功可以完全脱节。机制可解释性实验设计前先声明自己在断言哪一类——框架对非 LRH 的表征研究同样适用
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
