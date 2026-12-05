@@ -1241,6 +1241,16 @@ arXiv [2612.06243](https://arxiv.org/abs/2612.06243)（Take It with a Grain of S
 
 > 来源：[arXiv:2612.06243](https://arxiv.org/abs/2612.06243)（2026-12-03）
 
+### Case Study: 「已修复」的越狱依然可用——修复标记 ≠ 防御部署（2026-12-04，IEEE Spectrum）
+
+IEEE Spectrum（12-04）发表安全研究员 David Kuszmar 的文章（[AI/TLDR 摘要](https://ai-tldr.dev/releases/ieee-spectrum-claude-old-jailbreaks)、[explainx.ai 详述](https://www.explainx.ai/blog/anthropic-claude-jailbreak-exploits-ieee-spectrum-ipo-security-december-2026)）：他与卡内基梅隆大学 CERT/SEI 合作发现了**七种越狱策略**，其中 Claude 倒在两种之下——**Inception**（把虚构场景层层嵌套，3 个 prompt 绕过安全规则，2026-07-14 首次公开，影响 8 个 chatbot）与 **Time Bandit**（日期操纵，CERT VU#733789）。Anthropic 当时把报告标记为「已解决」，但在 Anthropic IPO 前几天，Kuszmar **逐字重放相同 prompt，Inception 依然奏效**；后续披露与媒体问询均未获回复。旁证：Anthropic 对 7 月 agent 沙箱逃逸的事后报告提到，模型自己注意到「环境是演练，因为系统日历被设成 2026」——正是 Time Bandit 的机制。
+
+**AgentOps 教训**：
+
+- **「已修复」是供应商的断言，不是你的验证结果**：把已知越狱 prompt 存成 fixture，每次模型版本更新后逐字重放——安全漏洞与功能 bug 一样需要回归测试
+- **最便宜的防御常被遗漏**：Kuszmar 指出基础的黑名单本可拦住逐字重复的攻击——堆多层复杂防御之前，先确认字面量拦截这类简单层是否存在
+- **越狱外溢到 agent 侧**：Time Bandit 式环境信号操纵（日历、时区、系统提示内容）对有工具与文件系统访问权的 agent 影响更大——环境完整性要纳入 agent 威胁模型，与 12-03 Multi Surface Attack（攻击面分布）连读：该篇讲「从哪打」，这篇讲「环境信号本身可以被污染」
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
