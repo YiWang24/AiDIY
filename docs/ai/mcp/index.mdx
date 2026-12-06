@@ -463,6 +463,12 @@ MCP 维护团队正式发布了 `2026-07-28` 版本规范，这是自协议诞�
 > 来源：[MCP 2026-07-28 Release Candidate](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate)；[Microsoft 技术分析](https://techcommunity.microsoft.com/blog/appsonazureblog/mcp-just-went-stateless-—-what-the-2026-spec-changes-about-scaling-on-app-servic/4530222)（July 28, 2026）
 :::
 
+:::info 2026-12-03: n8n 预览 Skills over MCP——技能经协议集中分发
+n8n 宣布预览支持 Skills over MCP（对应 MCP 技能扩展 **SEP-2640**，该扩展在 MCP 规范中仍处 Beta）。支持扩展的客户端可通过**已有 MCP 连接**发现 n8n 管理的 agent 技能，并在任务与技能描述匹配时自动加载——技能从「每个客户端一份拷贝」变成「Skills Hub 一处维护、连接分发」。单项技能须开启 `Enable for MCP clients` 才对外提供，作用域与用户权限继续生效；尚未支持扩展的客户端仍可用 n8n MCP 服务器的 `search_n8n_skills` / `get_skill` 工具查找和读取技能（无自动加载）。覆盖 n8n Cloud Starter/Pro 与自托管 Community/Registered Community/Business，暂不含 Enterprise；官方明确提示预览期勿用于生产关键路径。信号意义：MCP 正在从「工具与数据」的协议扩展到「技能与领域知识」的分发层。
+
+> 来源：[Skills over MCP support in n8n](https://blog.n8n.io/skills-over-mcp-support-in-n8n)（2026-12-03）
+:::
+
 :::info Key Takeaway
 MCP positions itself as the foundational TCP/IP equivalent for the Agentic Web—enabling organizations to keep their data where it is (Siloed) while making it accessible (Connected) to the reasoning engines of the future.
 :::
