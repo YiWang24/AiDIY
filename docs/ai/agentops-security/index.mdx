@@ -1289,6 +1289,20 @@ arXiv [2612.06122](https://arxiv.org/abs/2612.06122) 处理 agent 运维的一�
 
 > 来源：[arXiv:2612.06122](https://arxiv.org/abs/2612.06122)（2026-12-03）
 
+### Case Study: Anthropic 为密码分析扩护栏——模型数学能力外溢触发的政策收紧（2026-12-08）
+
+Anthropic（12-08）[扩展网络安全护栏并更新 Usage Policy](https://claude.com/changelog/cyber-safeguards-cryptanalysis)：**禁止用 Claude 开发或改进「破解广泛部署密码学」的新方法**，包括攻击现有标准算法、其后量子替代品、以及安全通信协议的设计——直接对应 12-05 Anthropic 与 OpenAI 关于「模型密码学能力加速」的联合声明。护栏已在 Opus 5.5、Fable 5.2、Mythos 5.2 上线，预计影响 Opus 上不到 0.006% 的会话，并覆盖 Cyber Verification Program 客户；受影响请求将在分类中显示为「cryptanalysis」。政策明确划定**不禁**的部分：给应用加加密、非密码学量子算法、密码学代码找 bug（过时 cipher suite、弱随机种子等）仍可做。Anthropic 同时坦承护栏可能**误伤合法工作**——与密码学重叠的数论、计算复杂度研究，并承诺减少误报。
+
+外部信号同步收紧：NYT（12-07）报道 **NSA 担心 AI 威胁数字安全的核心工具（加密）**。两条线合起来读，这是「前沿模型能力外溢 → 供应商政策先行 → 国家安全机构入场」的标准传导链——与 12-05 联合声明一起，密码学成了继生化之后第二个被实验室主动设防的领域。
+
+**AgentOps 教训**：
+
+- **供应商政策变更 = 运行时依赖变更**：如果你的 agent 工作负载涉及密码学、数论或安全研究类任务，护栏上线后可能静默拦截合法请求——把「模型行为被供应商策略层修改」纳入供应商变更监控，与 12-04 水印破坏 UQ（合规特性污染观测信号）连读：两类变更都不经你的代码就改变了系统行为
+- **误报需要上报通道**：Anthropic 提供 `/feedback` 报误报——企业部署应把「护栏误拦截」作为一类工单收集，反哺对 agent 任务域的合规评估
+- **能力外溢的领域清单在变长**：生化 → 密码学，下一个可能是金融或特定领域的自动化研究——评估 agent 系统时，用途政策审查应与能力评测同批进行
+
+> 来源：[Anthropic changelog](https://claude.com/changelog/cyber-safeguards-cryptanalysis)、[NYT: A.I. may threaten vital tool for digital security, NSA fears](https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html)（2026-12-07/08）
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
