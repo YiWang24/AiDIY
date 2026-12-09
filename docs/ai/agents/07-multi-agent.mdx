@@ -606,6 +606,14 @@ arXiv [2611.33098](https://arxiv.org/abs/2611.33098)：agent 贵的根源是**�
 
 > 来源：[Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance](https://arxiv.org/abs/2611.33098)（arXiv，2026-11-24）
 
+### 2026-12-09: LOrE——orchestrator 需要专门训练：exploration contraction 与多 agent 编排的失效模式
+
+arXiv [2612.13552](https://arxiv.org/abs/2612.13552) 先给出一个单 agent 的量化发现：**CoT 越长，越来越多的算力花在「深化早前已尝试的方向」而非探索新方向**——作者称之为 **exploration contraction（探索收缩）**。多 agent 编排本是自然的解法（orchestrator 显式规划方向、执行 agent 并行跑），但实证结果泼了冷水：现有 LLM 当 orchestrator 时有三种系统病——**自己下场解题**消耗大量算力、**提出冗余方向**、**过早终止探索**，且这些病理**不随模型规模增大而消失**；所以用现成 LLM 做编排，多 agent 只比单条长 CoT 好一点点。
+
+解法是 **LOrE（Learning to Orchestrate Exploration）**两阶段训练：先在**合成 rollout**上做 midtraining，把「何时分派、何时扩展、何时收敛」的编排行为灌进模型；再用**多轮 RL** 优化，奖励 = 下游任务回报 + 探索奖励。9B/27B 的 orchestrator 训成后能维持更宽的探索面，且在 CS/数学/自然科学的研究级 benchmark 上，**test-time 算力超过 1M token 后性能仍在继续提升**。对 multi-agent 工程的启示：编排不是 prompt 工程能给的角色——「会当主管」本身是一个需要 midtraining + RL 的能力；用强模型直接客串 orchestrator 的多 agent 系统，瓶颈往往不在 worker 而在调度者的探索策略。
+
+> 来源：[arXiv:2612.13552](https://arxiv.org/abs/2612.13552)（2026-12-08）
+
 ---
 
 ## 7.9 Key Takeaways
