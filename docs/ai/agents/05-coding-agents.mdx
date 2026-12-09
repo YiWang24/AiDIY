@@ -960,3 +960,11 @@ arXiv [2612.11660](https://arxiv.org/abs/2612.11660) 研究了一个技术管线
 对团队的启示：轨迹 → 规则的管线不难搭，难的是**这些规则何时展示、由谁批准、如何失效与更新**——上下文文件的治理（review、去重、过期）正在成为 agent 工程的新界面问题。与 05 章的过度编辑归因（DRA）连读：一个管「agent 学到什么规则」，一个管「规则如何影响编辑行为」，两端合起来才是 agent 记忆管理的完整闭环。
 
 > 来源：[arXiv:2612.11660](https://arxiv.org/abs/2612.11660)（2026-12-07）
+
+### Case Study: 本地 LLM 写生产代码的真实账本——Qwen4 35B A3B vs GPT Terra 6.1（2026-12-07）
+
+[Klabbet 的实测](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)（HN 485 分）难得地没有跑 benchmark，而是把一个**真实工作任务**（前后端全栈、预估熟练流程 1-2 小时）分别交给本地 Qwen4 35B A3B（MoE，激活 3B）与 Copilot「auto」路由到的 GPT Terra 6.1。结果结构比「谁更强」更有信息量：**规划阶段** Qwen4 4 分 30 秒 vs Terra 5 分钟，质量接近，但 Qwen4 漏掉了安全相关需求；**实现阶段** Qwen4 89 分钟 / 10 次纠正 vs Terra 58 分钟 / 4 次纠正——关键观察是 **Qwen4 生成速度并不慢，慢在「补全需求的空白」**：需求里有作者自己都没写明的隐含假设，GPT 更擅长猜中，Qwen4 需要人反复补。事后 Copilot Review 的 2 个安全问题全部源自规划阶段漏掉的安全项。
+
+结论不是「本地模型不行」，而是**成本结构可以重组**：只要把需求写完整（消除「填空」环节），本地模型完全可承接实现层；作者的混合方案——**强模型做规划、本地模型做实现**——预估可砍掉约 80% 的 token 支出。这与此前的 cascade 路由（Fusion 的 Cascade 模式、Delegent 的 frontier 主导 + SLM 子代理）指向同一张地图：分级的关键维度不是「任务难度」而是「**需求明确度**」——含糊需求交给便宜模型，省下的 token 会加倍变成人的纠正时间。
+
+> 来源：[Local LLM development is here?](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)（Klabbet，2026-12-07，HN 485 分）

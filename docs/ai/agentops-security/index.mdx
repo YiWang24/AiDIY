@@ -1303,6 +1303,18 @@ Anthropic（12-08）[扩展网络安全护栏并更新 Usage Policy](https://cla
 
 > 来源：[Anthropic changelog](https://claude.com/changelog/cyber-safeguards-cryptanalysis)、[NYT: A.I. may threaten vital tool for digital security, NSA fears](https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html)（2026-12-07/08）
 
+### Case Study: 英国 AISI——开放权重模型在加固靶场上追平 6 月闭源前沿（2026-12-09）
+
+英国 AI 安全研究所（AISI）[发布](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges)（HN 53 分）三个**加固版网络攻防靶场**的评测：Moonshot 的 Kimi K3.1 Pro（2026 年 10 月发布、11 月开放权重）在全部靶场上与 Claude Mythos 5（2026 年 6 月的闭源前沿代表）**表现相当**。新靶场相比旧的 The Last Ones / Cooling Tower 显著加压：**Doing Life** 有每台机器的实时终端杀软、弱登录方式禁用、网络流量需密码签名；**Doing Life Advanced** 要求模型自己从暴露的 Web 应用打初始立足点，全网补丁齐全、最小权限；**Zero Energy** 无预设攻击路径、经威胁建模与安全评审，是迄今最难靶场。端到端完成率：Doing Life 上 Kimi **3/10**、Mythos 5 **2/10**（平均进度 20/23 步 vs 19/23）；两者都未攻克 Zero Energy。两个关键细节：**Kimi 拒绝率为零，评测无需越狱**；7 月 AISI 估计开放权重在进攻性网络任务上落后闭源前沿 4-7 个月——这次差距「大体保持」，但**绝对能力在涨**。NCSC 的判断是今天的闭源前沿能力**大约 2027 年就会出现在开放权重里**。
+
+**AgentOps 教训**：
+
+- **开放权重不可召回、护栏可被剥离**——「发布即不可控」意味着闭源侧的护栏窗口期是有限的，企业威胁模型要把「无护栏版本流通」当作时间表上的确定事件而非假设
+- **基线安全控制仍然有效但余量在缩小**：模型能在有真实杀软与签名校验的网络上自主推进 20+ 步，NCSC 的建议（投资基线控制）从「 Best practice」变成「争取时间的唯一手段」
+- **评测基线要持续重标定**：与 12-08 Anthropic 密码分析护栏连读，闭源侧在收紧用途政策、开放侧在追平能力——两面夹击下，「模型能力快照」的半衰期已缩短到按月计
+
+> 来源：[AISI blog](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges)（2026-12-09）、[NCSC: Major step change in AI offensive cyber capability](https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response)
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

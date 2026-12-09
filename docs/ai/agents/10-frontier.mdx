@@ -3218,6 +3218,16 @@ arXiv [2612.11677](https://arxiv.org/abs/2612.11677)（Goel、Jagadeesan、Kearn
 
 ---
 
+### 2026-12-09: Theta——第一个直接在「网络权重」上预训练的 foundation model
+
+[Weight Space Labs](https://weightspacelabs.ai/theta/)（12-08 发布，HN 373 分）开源了 **Theta**：首个把「神经网络权重本身当作数据模态」训练的 foundation model（Weight Space Learning 方向迄今最大规模的尝试）。规模：**3B 参数**，从 320 万+ 的 Hugging Face 开放权重模型池中精选 **5 万个模型**做训练语料，共消耗 **1700 亿个权重 token**。与 Stable Diffusion / FLUX「不在像素空间、而在自编码器潜空间工作」同构，Theta 为神经网络提供了一个**光滑可微的潜空间**——可以用梯度在单卡上几秒内移动一个网络；对比之下 Weight Space Programming（LLM 把权重当文本读写）每个模型要耗数百万 token，且每次编辑都是离散猜测。
+
+零样本能力（仅无监督预训练，对标 GPT-1 阶段）：**嵌入**——5 万个模型嵌入后，94% 的最近邻来自同领域（文本/视觉/音频），模型检索与谱系推断有了新底座；**重建与精炼**——从未见过的网络 2× 压缩后解码，ImageNet ResNet-50 恢复到 60.4% top-1，仅 10 步潜空间精炼即达 **67.4%**（原始 76.3%）；**潜空间优化**——小 CIFAR-10 CNN 用 Adam 在 Theta 潜空间里走到 66% 测试精度，步数比直接在权重上 Adam **省 2.8×**（LLM 写权重的对照只到 31.8% 且耗 ~38k token）。工程含义：如果「采样 + 潜空间优化」路线随规模成熟，**训练一个小网络的默认路径可能从梯度下降变成在模型潜空间里检索与微调**；模型资产管理（去重、检索、谱系）是更近期的落地场景。代码与权重均已开源。
+
+> 来源：[Introducing Theta](https://weightspacelabs.ai/theta/)（Weight Space Labs，2026-12-08）、[GitHub](https://github.com/weightspacelabs/theta)
+
+---
+
 ## 10.12 Learning Path Complete
 
 You've completed the AI Agent journey:
