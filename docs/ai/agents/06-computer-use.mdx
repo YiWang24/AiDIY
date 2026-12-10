@@ -444,3 +444,13 @@ Google 给 macOS 版 Gemini 桌面应用新增**电脑操作能力**：可代用
 对 desktop agent 格局的意义：此前该赛道由 Claude Computer Use 与 OpenAI Operator（后并入 ChatGPT）主导，Google 把 computer use 从 API/浏览器形态推进到**操作系统级原生应用控制**，且以「逐动作批准」作为默认交互——消费者级桌面 agent 的安全默认值正在向 human-in-the-loop 收敛（呼应本章 Key Takeaways 的 sandboxing 与 human oversight 原则）。
 
 > 来源：[AIToolsRecap](https://aitoolsrecap.com/Blog/ai-news-november-20-2026)（2026-11-20）
+
+### ADM：Action Decision Models——用特权前瞻蒸馏「动作偏好」，test-time scaling 与 actor 改进复用同一信号（2026-12-07，arXiv 2612.11711）
+
+arXiv [2612.11711](https://arxiv.org/abs/2612.11711) 指出 computer-use agent 的一个被忽略的缝隙：**选出「看起来合理」的动作不等于向任务目标推进**——大多数 benchmark 把「采取常见动作」当成功代理，而失败往往来自在多个合理动作中选错。方案是 **Action Decision Models（ADM）**：teacher 用**特权前瞻（privileged lookahead）**对比候选动作各自的短续写走向，对成对动作产生偏好标注；student 只凭当前观察与交互历史学习这些偏好。学到的偏好信号随后**复用两次**：推理时对候选动作做偏好排序（test-time scaling），训练时作为离线偏好学习与在线 RL 的 actor 改进信号。
+
+结果：三个 web benchmark 上平均任务成功率提升 **5%+**（本地浏览器）/ **7.2%**（stealth 浏览器，WebVoyager 约 10%）；Qwen3.5-9B SFT + ADM 在 OSWorld-Verified 达 **60.1%**。成本侧同样有意思：一个 **4M 参数的紧凑偏好头**匹配了 4B 解码器的 web 成功率，系统 FLOPs 省约 **40%**；偏好信号用于 online RL 后较 outcome-only 基线再提升最高 8%。
+
+**对 Computer Use 架构的启示**：动作选择是继「观察编码」与「执行沙箱」之后的第三个可优化层——它不需要更大的模型，而需要**成对动作的相对偏好监督**；同一份偏好数据同时服务推理（排序）与训练（RL），比 outcome-only 的稀疏回报信号便宜且稠密。与本章「API 优先」原则连读：对必须走 GUI 的长尾任务，ADM 提供了一条不换模型的低成本改进路径。
+
+> 来源：[arXiv:2612.11711](https://arxiv.org/abs/2612.11711)（2026-12-07）
