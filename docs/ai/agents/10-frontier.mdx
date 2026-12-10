@@ -3226,6 +3226,12 @@ arXiv [2612.11677](https://arxiv.org/abs/2612.11677)（Goel、Jagadeesan、Kearn
 
 > 来源：[Introducing Theta](https://weightspacelabs.ai/theta/)（Weight Space Labs，2026-12-08）、[GitHub](https://github.com/weightspacelabs/theta)
 
+### 2026-12-10: Qwen-SVG——用「纯代码表示」统一视觉、语言与音频生成
+
+Qwen 团队开源 [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（12-08，HN 513 分）提出一个多模态统一的新范式：**视觉、语言、音频全部用「纯代码」（SVG + JavaScript）表示与生成**。四个组件各司其职：**CodeImage** 用元素与基本形状画图、用渐变表现光影材质、用 group 按对象组织（可定位、可编辑单个部件）；**CodeVideo** 用 SVG 动画与 CSS `@keyframes` 给静态场景加运动与时序；**CodeLanguage** 同时编码文本内容与字形（矢量路径可画书法笔迹，支持可编辑的多语种排版）；**CodeAudio** 把语音/音效/音乐存成量化余弦系数 + 噪声项，由 JavaScript 解码器重建——一个 SVG 文件里就能装下「画面 + 动画 + 字幕 + 声音」的完整场景，浏览器直接渲染。团队的定位超越了「又一个生成模型」：把多模态世界从**隐式、连续的信号**变成**可读、可编辑、可组合、可执行的结构化代码**，从「感知真实」走向「语义统一」，从「黑盒采样」走向「可控生成」，并与推理、工具使用、环境交互天然衔接。局限也写得很诚实：SVG 的表达力还装不下真实世界的全部复杂性，这是初始探索——但「代码作为统一媒介」的路线不止于 SVG。工程视角：生成的产物天然可解释、可 diff、可局部修改（改一个渐变不必重画整张图），这对设计工作流与 agent 生成内容的后处理都是质的差异。
+
+> 来源：[GitHub: QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（2026-12-08，HN 513 分）
+
 ---
 
 ## 10.12 Learning Path Complete

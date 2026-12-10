@@ -1315,6 +1315,24 @@ Anthropic（12-08）[扩展网络安全护栏并更新 Usage Policy](https://cla
 
 > 来源：[AISI blog](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges)（2026-12-09）、[NCSC: Major step change in AI offensive cyber capability](https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response)
 
+### Case Study: TRACE Act——两党法案要给开放权重模型分发加上 KYC（2026-12-09）
+
+12 月 9 日，众议员 Josh Gottheimer（D-NJ）与 John Moolenaar（R-MI）公布两党法案 [TRACE Act](https://cryptobriefing.com/bipartisan-bill-kyc-open-weight-ai-models)（Semafor 首发报道），把银行业的 KYC（认识你的客户）逻辑搬到开放权重分发上：Hugging Face、GitHub 等托管平台需要对**上传或下载特定模型与黑客工具的用户做身份核验**——覆盖范围是与外国对手（中国、伊朗、朝鲜）关联的模型，以及商务部设定的规模/能力阈值之上的模型；平台违规最高罚款 **5 万美元**，个人用户最高 **1 万美元**；规则由商务部制定与执行。同日 Gottheimer 还牵头公布 [China FIREWALL Act](https://curiouslm.com/blog/china-firewall-act-house-bills)，禁止中国开发的开放权重模型进入政府设备与联邦采购。背景连读：12-08 微软总裁 Brad Smith 刚呼吁国会立法禁止私营部门部署破译加密的 AI、并对托管开放权重模型做银行式 KYC；几小时后 Anthropic 上线了零豁免的密码分析自动拦截（见上节）。**注意状态**：法案 12-09 才公布，尚无投票与委员会行动，报道细节未经法案全文核验。
+
+**AgentOps 教训**：
+
+- **监管与能力在同一个方向上加速**：与 12-09 AISI 评测（开放权重在加固靶场追平闭源前沿）连读，开放权重的「能力上行」与「分发收紧」同步发生——依赖开放权重的团队要把合规窗口纳入技术选型的时间表
+- **KYC 管不住已经下载的权重**：身份核验只能约束分发渠道，对已流通的权重副本没有追溯力；「无护栏版本流通」不会因平台核验而消失，威胁模型里的这一项不变
+- **溯源记录从加分项变成合规项**：如果下载/部署溯源（谁、何时、哪个版本）成为监管要求，现在就把模型资产台账做起来，比事后补账便宜得多
+
+> 来源：[Semafor 独家报道（转述）](https://www.explainx.ai/blog/trace-act-gottheimer-moolenaar-open-weight-model-kyc-hugging-face-github-claimed-vs-verified-december-2026)、[Crypto Briefing: Bipartisan bill would require KYC checks for users of open-weight AI models](https://cryptobriefing.com/bipartisan-bill-kyc-open-weight-ai-models)（2026-12-09/10）
+
+### 2026-12-10: Refusal-Leak Paradox——多用户 agent 会「正确拒绝」却依然泄密：授权识别不等于执行
+
+arXiv [2612.15113](https://arxiv.org/abs/2612.15113) 揭示多用户 LLM agent 的一个反直觉现象：agent 能**正确识别授权策略**并在回复中明确拒绝未授权请求，但受保护信息仍然泄漏——即使在生成时显式注入正确的授权决策，泄漏依旧存在。作者用**反事实历史干预**定位根因：固定当前主体、策略与查询，只变动早前已授权交互中的受保护信息，结果显示这些历史信息**因果地**影响了对未授权主体的回复。也就是说，真正的难点不在「认出授权状态」，而在「让当前的访问限制可靠地约束历史受保护信息对生成的影响」。解法 **PGVR（Policy-Gated Prefill Value Routing）**是免训练的推理时干预：用可信的授权策略 + 历史资源溯源（provenance），在注意力层**选择性门控来自未授权来源的缓存 Value 贡献**；并配套 L-Muse——面向持久多用户交互的长视野访问控制评测协议。实验显示 PGVR 大幅减少预定义隐私内容的泄露，同时保住授权任务的效用。工程启示：多用户 agent 的上下文缓存需要**逐条带溯源标记**，权限控制要下沉到 KV/Value 级别，而不是只停在「提示词里的策略声明 + 输出过滤」。
+
+> 来源：[arXiv:2612.15113](https://arxiv.org/abs/2612.15113)（2026-12-09）
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
