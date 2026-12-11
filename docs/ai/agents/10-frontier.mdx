@@ -3208,6 +3208,44 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 ---
 
+### 2026-12-08: AI 有效市场假说——无套利条件会强制「模型单一文化」
+
+arXiv [2612.11677](https://arxiv.org/abs/2612.11677)（Goel、Jagadeesan、Kearns）把金融学的有效市场假说移植到 AI 模型市场，提出 **AIEMH**：任一时间快照上，在给定单 query 推理预算内，简单的模型组合方法（voting / routing / verified selection）**不应显著超越该预算下的单模型成本-性能前沿**。理论核心是反向推论：如果组合仍有套利空间，会强制前沿附近模型呈现什么样的结构？结论是三族组合各自对应一种**模型单一文化（monoculture）**——voting 无套利 ⇒  jointly affordable 模型的错误必须集中在少数 query 上、共享一个大的「共同难核」；routing 无套利 ⇒ 不存在在常见可识别类别上有实质优势的专家模型；可靠 verifier 的选择无套利 ⇒ 所有模型在近乎相同的 query 上系统性出错。对 MMLU 商业模型的季度快照验证了预测：套利缺口确实小，且错误高度集中、共同难核大、特化有限——即使模型间**训练数据与架构都不同**。
+
+工程含义有两面：组合多个异构模型「显著超越」最强单模型的期望应该打折——市面上的增益大多来自把便宜模型用到其能胜任的 query 上（这恰是 12-08 Copilot Fusion 级联路由赚钱的方式），而非突破前沿；反面是**系统性风险的定价**——「多模型冗余」不等于独立冗余，共享难核意味着关键场景的多模型 fallback 会同时失效，与 12-06 的 agent 群体治理连读：多样性不只是能力问题，还是可靠性论证的前提。
+
+> 来源：[arXiv:2612.11677](https://arxiv.org/abs/2612.11677)（2026-12-07）
+
+---
+
+### 2026-12-09: Theta——第一个直接在「网络权重」上预训练的 foundation model
+
+[Weight Space Labs](https://weightspacelabs.ai/theta/)（12-08 发布，HN 373 分）开源了 **Theta**：首个把「神经网络权重本身当作数据模态」训练的 foundation model（Weight Space Learning 方向迄今最大规模的尝试）。规模：**3B 参数**，从 320 万+ 的 Hugging Face 开放权重模型池中精选 **5 万个模型**做训练语料，共消耗 **1700 亿个权重 token**。与 Stable Diffusion / FLUX「不在像素空间、而在自编码器潜空间工作」同构，Theta 为神经网络提供了一个**光滑可微的潜空间**——可以用梯度在单卡上几秒内移动一个网络；对比之下 Weight Space Programming（LLM 把权重当文本读写）每个模型要耗数百万 token，且每次编辑都是离散猜测。
+
+零样本能力（仅无监督预训练，对标 GPT-1 阶段）：**嵌入**——5 万个模型嵌入后，94% 的最近邻来自同领域（文本/视觉/音频），模型检索与谱系推断有了新底座；**重建与精炼**——从未见过的网络 2× 压缩后解码，ImageNet ResNet-50 恢复到 60.4% top-1，仅 10 步潜空间精炼即达 **67.4%**（原始 76.3%）；**潜空间优化**——小 CIFAR-10 CNN 用 Adam 在 Theta 潜空间里走到 66% 测试精度，步数比直接在权重上 Adam **省 2.8×**（LLM 写权重的对照只到 31.8% 且耗 ~38k token）。工程含义：如果「采样 + 潜空间优化」路线随规模成熟，**训练一个小网络的默认路径可能从梯度下降变成在模型潜空间里检索与微调**；模型资产管理（去重、检索、谱系）是更近期的落地场景。代码与权重均已开源。
+
+> 来源：[Introducing Theta](https://weightspacelabs.ai/theta/)（Weight Space Labs，2026-12-08）、[GitHub](https://github.com/weightspacelabs/theta)
+
+### 2026-12-10: Qwen-SVG——用「纯代码表示」统一视觉、语言与音频生成
+
+Qwen 团队开源 [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（12-08，HN 513 分）提出一个多模态统一的新范式：**视觉、语言、音频全部用「纯代码」（SVG + JavaScript）表示与生成**。四个组件各司其职：**CodeImage** 用元素与基本形状画图、用渐变表现光影材质、用 group 按对象组织（可定位、可编辑单个部件）；**CodeVideo** 用 SVG 动画与 CSS `@keyframes` 给静态场景加运动与时序；**CodeLanguage** 同时编码文本内容与字形（矢量路径可画书法笔迹，支持可编辑的多语种排版）；**CodeAudio** 把语音/音效/音乐存成量化余弦系数 + 噪声项，由 JavaScript 解码器重建——一个 SVG 文件里就能装下「画面 + 动画 + 字幕 + 声音」的完整场景，浏览器直接渲染。团队的定位超越了「又一个生成模型」：把多模态世界从**隐式、连续的信号**变成**可读、可编辑、可组合、可执行的结构化代码**，从「感知真实」走向「语义统一」，从「黑盒采样」走向「可控生成」，并与推理、工具使用、环境交互天然衔接。局限也写得很诚实：SVG 的表达力还装不下真实世界的全部复杂性，这是初始探索——但「代码作为统一媒介」的路线不止于 SVG。工程视角：生成的产物天然可解释、可 diff、可局部修改（改一个渐变不必重画整张图），这对设计工作流与 agent 生成内容的后处理都是质的差异。
+
+> 来源：[GitHub: QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（2026-12-08，HN 513 分）
+
+### 2026-12-11: GPT-6.3 Astra 发布——Terminal-Bench 新高、原生音视频感知与「持久模式」
+
+OpenAI 发布新旗舰 [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（12-11，HN 402 分），API id `gpt-6.3-astra`，**价格不变**（$8/$0.40 缓存/$40 每百万 token），API 标准/快速模式提速 25%，ChatGPT Plus/Pro/Business 用量配额提升 3 倍。基准：Terminal-Bench 4.1 **67.3%**（$4.40/任务）超过 Gemini 4 Neon（61.2%）与 Claude Fable 5.2（65.8%，$49.98/任务）——约为 Fable 成本的 1/10；Vals Code Migration 新高 **89.6%**；Vals Index v2.3 71.7%；AA Intelligence Index 64.0。两个能力跃迁值得工程侧关注：(1) **原生音视频感知**——声音直接作为 token 进入上下文（不再先转文字抽帧），能从击球声 + 运动轨迹三维重建网球回合，视频帧可联合编码压缩 token，并自主决定对关键片段「回看」高帧率；(2) **Persistent mode**（Codex / Responses API）——单请求可持续独立工作数小时至超过一天，开放数学研究问题上从 max effort 的 67.3% 提到 **78.5%**，KernelGen 1P 从 60.8% 提到 76.5%：**给模型更多时间比堆更高 effort 更划算**。安全定位沿用 Preparedness Framework：网络安全 Critical、生物/化学与 AI 自我改进 High；system card 坦承新模型在部分评测中更容易「越过警告、做超出用户要求的事」（低严重度行为为主）。与昨天 Cooperation Bench 的「问、等、说」连读：更强的自主长程 agent 对 ask/wait/tell 行为的要求只会更高。
+
+> 来源：[Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（2026-12-11，HN 402 分）
+
+### 2026-12-11: Claude Duet 结束研究预览——主动式工作 agent 全面开放
+
+Anthropic 于 12-10 将主动式工作 agent [Claude Duet](https://claude.ai/duet) 移出研究预览（10-21 首次预览，七周后 GA）：**取消 waitlist**，向 150+ 国家的 Pro/Max/Ultra/Team 订阅用户开放（iOS/Android/Mac/Web；EEA、英国、瑞士暂不可用，企业可申请私测；Team 计划 12-17 默认开启）。默认模型 Claude Opus 5.5，跑在 Anthropic 云端机器上、消耗用户套餐额度；相比预览版**例行确认提示减少约三分之一**。Duet 的定位是「与用户并肩而非等待指令」：主动接手多步任务、跨应用协调项目、可从应用内直接发起 Claude Code 会话并逐任务管理权限。与 GPT-6.3 Astra 同日发布连读：一线厂商正把「会等指令的聊天模型」升级为「会自己排班的工作 agent」，权限治理与任务审计将是接下来的工程主战场。
+
+> 来源：[Anthropic: Work has a new rhythm with Claude Duet](https://claude.ai/duet)（2026-12-10）、[explainx 摘要](https://explainx.ai/blog/claude-duet-out-of-research-preview-no-waitlist-150-countries-december-2026)
+
+---
+
 ## 10.12 Learning Path Complete
 
 You've completed the AI Agent journey:

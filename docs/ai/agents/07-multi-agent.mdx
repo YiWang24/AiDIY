@@ -606,6 +606,20 @@ arXiv [2611.33098](https://arxiv.org/abs/2611.33098)：agent 贵的根源是**�
 
 > 来源：[Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance](https://arxiv.org/abs/2611.33098)（arXiv，2026-11-24）
 
+### 2026-12-09: LOrE——orchestrator 需要专门训练：exploration contraction 与多 agent 编排的失效模式
+
+arXiv [2612.13552](https://arxiv.org/abs/2612.13552) 先给出一个单 agent 的量化发现：**CoT 越长，越来越多的算力花在「深化早前已尝试的方向」而非探索新方向**——作者称之为 **exploration contraction（探索收缩）**。多 agent 编排本是自然的解法（orchestrator 显式规划方向、执行 agent 并行跑），但实证结果泼了冷水：现有 LLM 当 orchestrator 时有三种系统病——**自己下场解题**消耗大量算力、**提出冗余方向**、**过早终止探索**，且这些病理**不随模型规模增大而消失**；所以用现成 LLM 做编排，多 agent 只比单条长 CoT 好一点点。
+
+解法是 **LOrE（Learning to Orchestrate Exploration）**两阶段训练：先在**合成 rollout**上做 midtraining，把「何时分派、何时扩展、何时收敛」的编排行为灌进模型；再用**多轮 RL** 优化，奖励 = 下游任务回报 + 探索奖励。9B/27B 的 orchestrator 训成后能维持更宽的探索面，且在 CS/数学/自然科学的研究级 benchmark 上，**test-time 算力超过 1M token 后性能仍在继续提升**。对 multi-agent 工程的启示：编排不是 prompt 工程能给的角色——「会当主管」本身是一个需要 midtraining + RL 的能力；用强模型直接客串 orchestrator 的多 agent 系统，瓶颈往往不在 worker 而在调度者的探索策略。
+
+> 来源：[arXiv:2612.13552](https://arxiv.org/abs/2612.13552)（2026-12-08）
+
+### 2026-12-10: 递归集体智能（RCI）学到的是「分享」而非「推理」——多 agent 自我改进的天花板是基座模型
+
+arXiv [2612.15369](https://arxiv.org/abs/2612.15369) 复现并解剖了递归集体智能（Recursive Collective Intelligence）：一组 LLM agent 在**自己经核验的讨论记录**上逐代训练，无标签任务准确率随之上升——这是「递归自我改进」的群体版。作者用 4B 模型 + LoRA 在单张消费级 GPU 上重建了 RCI 链，跑 4 代、2 条独立谱系、7,326 次运行，把群体准确率分解为「分享」（每个 agent 可用的事实数分布）与「推理」（给定事实数下的准确率）两个可测分量。结论是结构性拆穿：(1) **分享每代都在改善**——把全部私有事实说出来的运行占比从 0 升到约 0.86，一代训练后准确率即达 0.80，此后三代只再涨 0.03；(2) **推理纹丝不动**——在 HiddenBench 上「拿全所有事实」的单 agent 正确率每代都在 0.84-0.89，同一谱系一条曲线就能在 0.03 以内复现全部 8 个训练后模型的准确率；RCI 下的准确率上界 0.86-0.87，低于单个拿到全部事实的 agent 的 0.92；(3) 一代 RCI 约等于「每条事实多两份冗余拷贝」，到达的事实约 4/5 会被使用；(4) **递归必须踩在群体最新输出上**——若退回未训练模型的输出继续，分享崩塌、第三代损失 0.10-0.14 准确率。对 multi-agent 工程的启示：**被核验奖励复利的，是被奖励所塑形的行为（沟通/分享），不是成员的推理能力**——群体准确率的天花板由基座模型决定；评估多 agent 自我改进系统时必须把「分享」与「推理」分开测，否则会把沟通修复误读成智能提升。
+
+> 来源：[arXiv:2612.15369](https://arxiv.org/abs/2612.15369)（2026-12-09）
+
 ---
 
 ## 7.9 Key Takeaways
