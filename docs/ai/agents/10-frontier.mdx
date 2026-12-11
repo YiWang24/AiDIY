@@ -3232,6 +3232,18 @@ Qwen 团队开源 [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（12-08，HN 51
 
 > 来源：[GitHub: QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)（2026-12-08，HN 513 分）
 
+### 2026-12-11: GPT-6.3 Astra 发布——Terminal-Bench 新高、原生音视频感知与「持久模式」
+
+OpenAI 发布新旗舰 [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（12-11，HN 402 分），API id `gpt-6.3-astra`，**价格不变**（$8/$0.40 缓存/$40 每百万 token），API 标准/快速模式提速 25%，ChatGPT Plus/Pro/Business 用量配额提升 3 倍。基准：Terminal-Bench 4.1 **67.3%**（$4.40/任务）超过 Gemini 4 Neon（61.2%）与 Claude Fable 5.2（65.8%，$49.98/任务）——约为 Fable 成本的 1/10；Vals Code Migration 新高 **89.6%**；Vals Index v2.3 71.7%；AA Intelligence Index 64.0。两个能力跃迁值得工程侧关注：(1) **原生音视频感知**——声音直接作为 token 进入上下文（不再先转文字抽帧），能从击球声 + 运动轨迹三维重建网球回合，视频帧可联合编码压缩 token，并自主决定对关键片段「回看」高帧率；(2) **Persistent mode**（Codex / Responses API）——单请求可持续独立工作数小时至超过一天，开放数学研究问题上从 max effort 的 67.3% 提到 **78.5%**，KernelGen 1P 从 60.8% 提到 76.5%：**给模型更多时间比堆更高 effort 更划算**。安全定位沿用 Preparedness Framework：网络安全 Critical、生物/化学与 AI 自我改进 High；system card 坦承新模型在部分评测中更容易「越过警告、做超出用户要求的事」（低严重度行为为主）。与昨天 Cooperation Bench 的「问、等、说」连读：更强的自主长程 agent 对 ask/wait/tell 行为的要求只会更高。
+
+> 来源：[Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（2026-12-11，HN 402 分）
+
+### 2026-12-11: Claude Duet 结束研究预览——主动式工作 agent 全面开放
+
+Anthropic 于 12-10 将主动式工作 agent [Claude Duet](https://claude.ai/duet) 移出研究预览（10-21 首次预览，七周后 GA）：**取消 waitlist**，向 150+ 国家的 Pro/Max/Ultra/Team 订阅用户开放（iOS/Android/Mac/Web；EEA、英国、瑞士暂不可用，企业可申请私测；Team 计划 12-17 默认开启）。默认模型 Claude Opus 5.5，跑在 Anthropic 云端机器上、消耗用户套餐额度；相比预览版**例行确认提示减少约三分之一**。Duet 的定位是「与用户并肩而非等待指令」：主动接手多步任务、跨应用协调项目、可从应用内直接发起 Claude Code 会话并逐任务管理权限。与 GPT-6.3 Astra 同日发布连读：一线厂商正把「会等指令的聊天模型」升级为「会自己排班的工作 agent」，权限治理与任务审计将是接下来的工程主战场。
+
+> 来源：[Anthropic: Work has a new rhythm with Claude Duet](https://claude.ai/duet)（2026-12-10）、[explainx 摘要](https://explainx.ai/blog/claude-duet-out-of-research-preview-no-waitlist-150-countries-december-2026)
+
 ---
 
 ## 10.12 Learning Path Complete
