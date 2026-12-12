@@ -3206,6 +3206,18 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 3. **Follow Research**: Stay current with papers
 4. **Think Ethically**: Consider societal impact
 
+### 2026-12-12: GPT-6.3 Astra 第三方复核——落后 Fable 5.2 一分，成本约 1/4
+
+GPT-6.3 Astra 发布次日（OpenAI 12-11 发布，官方口径：Terminal-Bench 4.1 **67.3%** 超过 Claude Fable 5.2 的 65.8%、成本约其 1/10），第三方评测机构 Artificial Analysis 给出不同的综合排名：**Astra 在其智能指数上比 Fable 5.2 低约 1 分，但每任务成本约为 Fable 的 1/4**（HN 380 分、168 条讨论）。两个口径并不矛盾——官方引用的是单项终端/代码基准，第三方是跨任务综合——但这个分歧本身就是选型教材：**单一基准上的「SOTA」必须换算回你自己的任务分布与预算曲线才有意义**。HN 讨论的真正价值在于把「谁第一」还原成「多少钱买多少分」：Astra 的性价比确实改写了中档预算区间的格局，而综合能力榜首仍在 Anthropic 手里。
+
+> 来源：[HN: GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost](https://artificialanalysis.ai/)（2026-12-12，380 分）、[Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（2026-12-11）
+
+### 2026-12-12: FM-Pochi-32B——首个「全开放」IMO 奖牌级模型：权重先于考试锁定
+
+arXiv [2612.17241](https://arxiv.org/abs/2612.17241)（12-10 提交，HN 41 分）：基于 Olmo-3.1-32B-Think 的 32B 模型，据作者所知是**首个完全开放（不只权重，还包括训练数据、代码与中间 checkpoint）且达到 IMO 奖牌水平的 LLM**：IMO 2026 六题完整评测 21/42，超过铜牌线 16/42（P1/P4/P5 满分），更高预算重跑可复现；IMO 2025 得 28/42，相当于银牌。防污染设计是最大亮点：**权重在 IMO 2026 开考前已公开发布**，建立可验证的时间截点，排除「先看题后训练」的可能；配合人类专家阅卷、公开推理轨迹与评分记录、容器化推理工具。技术路线 = SFT + 多 agent on-policy 全词表蒸馏 + 「生成-验证-精炼-选择」的证明搜索。意义：数学推理能力如何在 LLM 中涌现的研究第一次可以被社区逐层审计；**「先锁权重、再开考」应当成为竞赛类评测的社区标准**。
+
+> 来源：[arXiv:2612.17241](https://arxiv.org/abs/2612.17241)（2026-12-10）
+
 ---
 
 ## 10.12 Learning Path Complete
