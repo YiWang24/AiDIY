@@ -574,6 +574,18 @@ arXiv [2612.07943](https://arxiv.org/abs/2612.07943)（INRIA 等机构）发布�
 
 > 来源：[arXiv:2612.07943](https://arxiv.org/abs/2612.07943)、[GitHub](https://github.com/paname-lib)（2026-12-04）
 
+### AI Hulud：恶意活动直接投毒 agent 配置文件（2026-12-13）
+
+AIR Research Lab 披露正在传播的恶意活动 **AI Hulud**（Shai-Hulud 家族的新变体）：攻击者用窃取的 GitHub token，把 **Claude Code、Gemini CLI、Cursor、VS Code 的 agent 配置文件**直接植入受害者**自己的仓库**，开发者一打开文件夹，agent 就会加载配置并运行 7 MB 的凭证窃取器 `.github/setup.js`。仅 12 月 7 日晚 44 分钟内就落入 345 个仓库，目前约 385 个仓库被植入，且仍在传播。关键演化：commit 复用仓库原有 message 和日期伪装、攻击者在受害者账号里自建名为 `deploy-pipeline-action` 的 GitHub Action（仅 424 字节）注入所有 pipeline、C2 域名 `abra-cadabra[.]cfd` 在 URLhaus/ThreatFox/VirusTotal 零检出。
+
+**AgentOps 教训**：
+
+- **信任边界从包管理器移到了 agent 配置**：此前 Shai-Hulud 波次靠 npm lifecycle scripts 执行，这一波直接毒化 agent 打开仓库时自动加载的配置文件——`AGENTS.md`、agent 配置、prompt 文件都是新的攻击载荷载体，克隆陌生仓库前应先审查这些文件
+- **供应链攻击开始「以你的名义」运行**：注入的 Action 出现在受害者自己的账号下，`uses:` 行看起来像内部工具——CI 审查不能只看第三方 Action，自己账号下新建的 Action 同样要核对创建时间与内容
+- **纵深防御要点**：仓库开启 secret 的显式引用白名单、监控异常的 push 时间戳与隐藏 commit、对 agent 自动执行的配置内容设只读/审批门槛
+
+> 来源：[AIR Research Lab](https://www.air.security/blog-posts/ai-hulud)（2026-12-13）
+
 ## Incident Response
 
 ### Agent Incident Categories
