@@ -3206,6 +3206,26 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 3. **Follow Research**: Stay current with papers
 4. **Think Ethically**: Consider societal impact
 
+### 2026-12-12: GPT-6.3 Astra 第三方复核——落后 Fable 5.2 一分，成本约 1/4
+
+GPT-6.3 Astra 发布次日（OpenAI 12-11 发布，官方口径：Terminal-Bench 4.1 **67.3%** 超过 Claude Fable 5.2 的 65.8%、成本约其 1/10），第三方评测机构 Artificial Analysis 给出不同的综合排名：**Astra 在其智能指数上比 Fable 5.2 低约 1 分，但每任务成本约为 Fable 的 1/4**（HN 380 分、168 条讨论）。两个口径并不矛盾——官方引用的是单项终端/代码基准，第三方是跨任务综合——但这个分歧本身就是选型教材：**单一基准上的「SOTA」必须换算回你自己的任务分布与预算曲线才有意义**。HN 讨论的真正价值在于把「谁第一」还原成「多少钱买多少分」：Astra 的性价比确实改写了中档预算区间的格局，而综合能力榜首仍在 Anthropic 手里。
+
+> 来源：[HN: GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost](https://artificialanalysis.ai/)（2026-12-12，380 分）、[Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)（2026-12-11）
+
+### 2026-12-12: FM-Pochi-32B——首个「全开放」IMO 奖牌级模型：权重先于考试锁定
+
+arXiv [2612.17241](https://arxiv.org/abs/2612.17241)（12-10 提交，HN 41 分）：基于 Olmo-3.1-32B-Think 的 32B 模型，据作者所知是**首个完全开放（不只权重，还包括训练数据、代码与中间 checkpoint）且达到 IMO 奖牌水平的 LLM**：IMO 2026 六题完整评测 21/42，超过铜牌线 16/42（P1/P4/P5 满分），更高预算重跑可复现；IMO 2025 得 28/42，相当于银牌。防污染设计是最大亮点：**权重在 IMO 2026 开考前已公开发布**，建立可验证的时间截点，排除「先看题后训练」的可能；配合人类专家阅卷、公开推理轨迹与评分记录、容器化推理工具。技术路线 = SFT + 多 agent on-policy 全词表蒸馏 + 「生成-验证-精炼-选择」的证明搜索。意义：数学推理能力如何在 LLM 中涌现的研究第一次可以被社区逐层审计；**「先锁权重、再开考」应当成为竞赛类评测的社区标准**。
+
+> 来源：[arXiv:2612.17241](https://arxiv.org/abs/2612.17241)（2026-12-10）
+
+### 2026-12-14: Gemini Agent 面向企业全面开放——管理员可跨厂商选模型
+
+Google 开始向全球企业客户推送 **Gemini Agent**：可接入 Google Workspace、Microsoft 365、Salesforce 与 Slack 执行多步任务，最值得注意的是**模型层开放**——管理员可为特定任务选择 Anthropic 的 Claude 模型，OpenAI 模型自 12 月 14 日起试用接入。同期推出的还有「Minis」专用助手（客户简报、报销等场景），预览访问在 10 天内分批开放（HN 176 分）。消费侧的 **Tasks in Gemini**（定时任务 + 技能 + 50+ 第三方应用连接）则免费开放给 190 个国家/地区的 18 岁以上用户（EEA、瑞士、英国、尼日利亚除外）。
+
+意义：agent 平台竞争的焦点从「自家模型多强」转向**执行层的中立性**——Google 把竞对模型装进自己的执行基础设施，等于承认企业选型时「agent 跑在哪里」与「用谁的模型」是两个独立决策。这与本章 10.7 的 Agent Economy 新范式的方向一致：执行环境正在与模型解耦。
+
+> 来源：[Gemini Agent](https://gemini.google/overview/agent/)、[Valcyonix Daily](https://valcyonix.substack.com/p/today-in-ai-10-december-2026)（2026-12-10 起，HN 176 分）
+
 ---
 
 ## 10.12 Learning Path Complete
