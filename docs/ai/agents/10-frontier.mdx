@@ -3183,6 +3183,16 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1033. **arXiv 2612.06321：LRH 七分类框架——「线性表征假设」到底在断言什么（2026-12-03）** — [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321)：可解释性工作大量引用线性表征假设（LRH），但各家对「线性」「表征」的隐含定义不同，经验断言互相不可比。论文把这些断言整理成**七类**并给出判定标准：证据广泛支持**线性可解码性**，而几何、迁移、行为控制三类分歧明显；数字表征实验显示解码准确、跨 prompt 迁移、干预成功可以完全脱节。机制可解释性实验设计前先声明自己在断言哪一类——框架对非 LRH 的表征研究同样适用
 
+1034. **NVIDIA 收购 SchedMD：全球超算的「调度大脑」并入芯片公司（2026-12-15）** — [NVIDIA 官方公告](https://blogs.nvidia.cn/blog/nvidia-acquires-schedmd)：收购 Slurm 主要开发商 SchedMD（2010 年由 Slurm 核心开发者创立、约 40 人团队，与 NVIDIA 合作已超十年）。Slurm 是 HPC/AI 集群事实上的调度标准——TOP500 前 10 名有一半以上、整体超 60% 系统在用，也是基础模型训练/推理编排的关键基础设施。NVIDIA 承诺 Slurm 继续以开源、厂商中立形式发布并支持异构硬件，但收购金额未披露、治理承诺仅是公开表态。与本周 Cloudflare 86 亿美元单客户算力长约连读：**AI 算力栈的争夺正从芯片与机房下沉到「调度与编排」这一中间层**——谁控制任务在集群上的分配策略，谁就掌握下一代基础设施的入口
+
+1035. **英国 CMA 强制 Meta 在调查期间保持 WhatsApp 对第三方 AI agent 开放（2026-12-15，Reuters）** — [Reuters 报道](https://www.reuters.com/technology/uks-competition-watchdog-orders-meta-allow-rival-ai-agents-operate-whatsapp-2026-12-14/)：英国竞争监管机构 CMA 在调查「Meta 是否在 WhatsApp 上偏袒自家 AI 服务」期间，下达临时竞争措施，**命令 Meta 允许竞争性 AI agent 继续在 WhatsApp 上运营**。这是「agent 分发渠道」第一次成为反垄断执法的直接对象：即时通讯/操作系统作为 agent 的触达入口，其开放性被监管当作竞争问题而非产品问题处理。与 12-14 Gemini Agent 向竞对模型开放执行层的动作连读——**平台中立化正在同时被市场竞争（Google 的产品策略）与监管强制（CMA 的临时措施）两个引擎推进**
+
+1036. **arXiv 2612.22939：多轮失败的「元认知解剖」——LLM 输在哪一级监控（2026-12-14）** — [The Metacognitive Anatomy of Multi-Turn Failures in LLMs](https://arxiv.org/abs/2612.22939) 研究真实部署中最常见的多轮交互失败：丢上下文、自我矛盾、无法根据反馈调整。作者把这类失败归因到**元认知缺陷**——模型对「自己知道什么、当前策略是否有效」的监控失灵，并按失败层级做解剖式诊断。与 10.8 节 evaluation 连读：单轮 accuracy 高不等于多轮可用，**评测与改进都应对准「自我监控」这一层**，而不是继续堆单轮能力
+
+1037. **arXiv 2612.22933：Zevo——把「模型开发本身」交给自我改进的多 agent 系统（2026-12-14）** — [From Zero to Evolved](https://arxiv.org/abs/2612.22933) 指出尽管模型开发各环节的自动化都在推进，整体改进流程仍由人类研究者驱动；Zevo 用多 agent 系统把语言模型的自主开发闭环起来——从零出发、自主演化。与 12-14 DeepSeek 把「agent 训练前沿模型」写进训练目标、NoteTaker（12-03）训练记忆策略的路线连读：**自我改进正在从单环节可训练走向全流程自动化**，Amodei「防完全 RSI 的限速」提案（12-04）所警惕的场景有了新的技术注脚
+
+1038. **arXiv 2612.22802 + 2612.22935：本地 MoE 服务的两端——长程 agent 的 KV 驱逐与消费级 GPU 的并发批处理（2026-12-14）** — [KV-Cheese](https://arxiv.org/abs/2612.22802) 处理长程工具调用 agent 的内存痛点：探索性推理与工具观察通常占驻留上下文的**三分之二以上**，撑爆显存并引发 prefix-cache 抖动，其方案是对「可驱逐」KV 做**主动的、学习出来的驱逐**而不是被动逐出；[BigRabbit](https://arxiv.org/abs/2612.22935) 则面向消费级 GPU 上自托管 MoE 的多用户并发：权重超过显存、GPU 上只留专家缓存时，用**动态 right-sizing 批处理**协调专家缓存与请求状态对内存的争用。两篇连读与 1026 的 Axel Labs 单卡跑 748B 互相印证：**本地推理系统设计的核心正在变成「内存里该放什么、何时换」的存储层级问题**
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
