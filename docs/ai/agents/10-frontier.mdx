@@ -3193,6 +3193,18 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1038. **arXiv 2612.22802 + 2612.22935：本地 MoE 服务的两端——长程 agent 的 KV 驱逐与消费级 GPU 的并发批处理（2026-12-14）** — [KV-Cheese](https://arxiv.org/abs/2612.22802) 处理长程工具调用 agent 的内存痛点：探索性推理与工具观察通常占驻留上下文的**三分之二以上**，撑爆显存并引发 prefix-cache 抖动，其方案是对「可驱逐」KV 做**主动的、学习出来的驱逐**而不是被动逐出；[BigRabbit](https://arxiv.org/abs/2612.22935) 则面向消费级 GPU 上自托管 MoE 的多用户并发：权重超过显存、GPU 上只留专家缓存时，用**动态 right-sizing 批处理**协调专家缓存与请求状态对内存的争用。两篇连读与 1026 的 Axel Labs 单卡跑 748B 互相印证：**本地推理系统设计的核心正在变成「内存里该放什么、何时换」的存储层级问题**
 
+1039. **Google 发布 Gemini Titanium：面向网络防御的 frontier 专用模型，配 Fairwind Beacon 分级准入（2026-12-16）** — [Google 官方公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)：DeepMind 推出网络安全专用 frontier 模型 Gemini Titanium，只向通过额外审查的伙伴开放，并为此设立 Fairwind Beacon 准入层（面向关键基础设施运营方、盟国政府、授权红队）。公布的内部结果：Chrome 团队用 CodeMender 测试，Titanium 找到的已验证漏洞是同级模型的 **5 倍**、含 140 个此前未知的漏洞，补丁质量在 97% 的对测中领先；Wiz Red Agent 评测里它用 **15 分钟**走通了一条 370+ agent 小时零关键发现的完整云访问绕过链路；5 名安全研究员拿到 48 小时测试权，报告了 100+ 个零日；Mandiant 演习中把一个独立程序按字节重建 99.05%（上一代网络模型不到 1%）。与 OpenAI 同周的 GPT-6 Cyber 攻击侧展示连读：**frontier 实验室正在把「网络攻防」垂直化为专用模型赛道，且都选择用分级准入治理双重用途能力**——安全团队的漏洞可利用性评估基准可能整体失效
+
+1040. **OpenAI「Dynamic Weird Machine Programming」：GPT-6 Cyber 实时驱动堆漏洞利用（2026-12-15）** — [OpenAI 研究博文](https://openai.com/index/dynamic-weird-machine-programming/)（作者 Dave Aitel）：提出动态怪机编程——模型在利用过程中**根据目标实时泄露的堆内存内容动态定制 payload 与利用技术**，而不是预先写死一个通用 exploit。对 NGINX HTTP/2 漏洞的测试中，GPT-6 Cyber 在传统利用一致失败的条件下**每次试验都拿到代码执行**。含义：从 PoC 到可靠利用需要的周级专家时间可能被压缩到单次运行，「这个漏洞很难利用所以不急修」的优先级排序逻辑不再成立——与同日 KrebsOnSecurity「AI 攻击工具正在对技术债追缴保证金」（HN 467 分）及 Allstate 自述「几乎被 AI 工具持续攻击」（HN 295 分）互相印证：**攻击侧的规模化已经出现在真实受害者名单上**
+
+1041. **arXiv 2612.25075：Theta——「以神经网络为训练数据」的基础模型（2026-12-15）** — [Theta: A Foundation Model of Neural Networks](https://arxiv.org/abs/2612.25075)：今天的模型从文本/图像/代码学习，Theta 直接**从神经网络的权重本身学习**——一族 transformer 自编码器（200M、1B 等规格）对网络权重做编码与解码。若权重空间可以被基础模型压缩并生成，模型开发的上游（架构搜索、初始化、微调起点）就有了被端到端学习的可能——与本周 Zevo 全流程自我改进、DeepSeek「agent 训练前沿模型」的路线连读，是同一方向的另一块拼图
+
+1042. **arXiv 2612.25069：AnchorOpt——把 agent harness 的运行时决策变成联合优化问题（2026-12-15）** — [AnchorOpt: Structured Runtime Optimization in Agent Harnesses](https://arxiv.org/abs/2612.25069)：harness 掌控着模型之外的关键运行时决策——工具调用、持久状态修改、错误恢复。论文指出这些决策难以联合优化的根源在**干预位置的选择**，并给出结构化的运行时优化方法。与知识库 harness-engineering 主线连读：prompt 工程的下一个杠杆点是「harness 里什么时机、什么位置插入干预」，这正在从手艺变成可优化的对象
+
+1043. **arXiv 2612.25122：RoboRSIBench——给具身 agent 的递归自我改进设立警戒线（2026-12-15）** — [RoboRSIBench](https://arxiv.org/abs/2612.25122)：基础模型让具身 agent 能通过物理交互迭代改进自己的代码、技能与记忆（RSI）。该基准揭示的核心风险是：**在反复练习的任务上成功率持续上升，不代表改进能力可泛化**——刷出来的成功曲线掩盖了 RSI 的真实边界。对 1037 的 Zevo 与 Amodei 限速提案是同一争论的评测侧回应：讨论 RSI 风险之前，先有一个能区分「真改进」与「任务内过拟合」的标尺
+
+1044. **arXiv 2612.25108：流式模型合并的「任务遗忘」与子空间追踪（2026-12-15）** — [Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking](https://arxiv.org/abs/2612.25108)：把多个任务专用模型以流式方式合并成一个全能模型时，早到的任务会被后到的权重覆盖（task oblivion）。方案是用**流式子空间追踪**保护旧任务的知识不被冲掉。与 1041 连读的另一面：当「合并已有模型」本身成为构建新模型的路径，合并算法的知识保持能力就是基础设施级问题
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
