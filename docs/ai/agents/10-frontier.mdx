@@ -3205,6 +3205,18 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1044. **arXiv 2612.25108：流式模型合并的「任务遗忘」与子空间追踪（2026-12-15）** — [Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking](https://arxiv.org/abs/2612.25108)：把多个任务专用模型以流式方式合并成一个全能模型时，早到的任务会被后到的权重覆盖（task oblivion）。方案是用**流式子空间追踪**保护旧任务的知识不被冲掉。与 1041 连读的另一面：当「合并已有模型」本身成为构建新模型的路径，合并算法的知识保持能力就是基础设施级问题
 
+1045. **Anthropic 发布 Claude Conjectures：Claude agent 产出的生物学猜想开放目录 + 1 亿美元资助（2026-12-17）** — [Anthropic 官方公告](https://www.anthropic.com/conjectures)（HN 277 分）：过去两个月，分子生物学团队与 Claude agent 团队分析公开基因组学数据，产出**数万个候选发现**，精选几百条以「Claude Conjectures」开放目录发布——每条包含具体主张、证据链、重要性与后续实验建议。同步开放最高 **1 亿美元**的资助计划供科学家验证，自有实验室已对其中 4 条拿到初步支持证据（RNA 引导的切割酶、困惑学界 50 年的细菌酶、珊瑚 DNA 切割酶、动物中首个「自剪接」蛋白），配套技术论文《Scaling Agentic Discovery Reveals Anomalous Biological Phenomena》。注意措辞设计：**conjecture = 有强证据但未经实验确认**，比日常意义的 hypothesis 更成熟——AI 驱动科学发现正在把瓶颈从「产生想法」转向「验证想法」
+
+1046. **Mistral 5「NemoChonks」：与 NVIDIA 合训的开放权重小钢炮 Nano 与 Flash（2026-12-17）** — [Mistral 官方公告](https://mistral.ai/news/mistral-5/)（HN 284 分）：Mistral 5 Nano（95B 参数、7B 激活，单张 Hopper GPU 可跑）与 Flash（422B 参数、24B 激活，AA Intelligence Index 40.4，对标 DeepSeek/GLM/Qwen 最新模型），由 Mistral 与 Nemotron 预训练团队在 DSX AI Factory 平台合训、Mistral 后训练，开放权重预览。卖点集中在**单位智能的性价比**与 agentic 网络防御/漏洞修补表现，官方称对恶意任务拒绝率为业界最高。与 12-14 的 DeepSeek Flash 编程基准连读：**开放权重阵营的竞争轴已从「最大模型」转向「每个参数的智能密度」**
+
+1047. **Google 发布 Gemini Live 1 与 Live Duplex 1：全双工视听对话模型（2026-12-16）** — [Google 官方公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)（HN 353 分）：Live Duplex 1 是首个**可以同时看、听、说**的全双工模型——不再等轮次切换，用户可以边想边说、边展示摄像头画面、自然打断；Live 1 是生产级实时对话引擎，支持 70+ 语言与 2000+ 音色，强化多语言任务完成与工具调用期间的平滑旁白。Artificial Analysis Speech-to-Speech Index 上 Duplex 1 空降第一、Live 1 第三；两模型均支持隐式上下文缓存（缓存输入 **95% 折扣**）。语音 agent 的成本与体验瓶颈正同时被压：全双工交互消除等待感，缓存折扣压低多轮长会话账单
+
+1048. **arXiv 2612.27214：Reckless Self-Improvement——AI 能否被信任去做 AI 开发的测量框架（2026-12-16）** — [Reckless Self-Improvement](https://arxiv.org/abs/2612.27214)：frontier 实验室正日益用 AI 构建 AI（递归自我改进，RSI），它被普遍视为可能迅速失控的高风险过程。论文的切入点是**测量**：给出评估「AI 是否值得信任去承担 AI 研发任务」的系统方法。与 1043 的 RoboRSIBench 连读构成完整链条：一个测「改进能力是否泛化」，一个测「是否敢把研发钥匙交出去」——**RSI 讨论正在从哲学思辨进入基准工程阶段**
+
+1049. **arXiv 2612.27227：在权重空间采样语言模型（2026-12-16）** — [Sampling a Language Model by Perturbing Its Weights](https://arxiv.org/abs/2612.27227)：语言模型不只能在 token 空间采样，还可以**在权重空间采样**——对权重施加扰动来产生输出分布的多样性。与 1041 的 Theta（以权重为训练数据）同日出现：权重空间正在从「训练的终点」变成「可操作的对象」——采样、压缩、生成都在其上展开，模型开发的抽象层级又上移了一层
+
+1050. **arXiv 2612.27211：给电路板设计的 AI agent 装上单元测试（2026-12-16）** — [Unit Tests for Circuit Boards](https://arxiv.org/abs/2612.27211)：AI agent 已经能设计电路板，但没有单元测试来检查自己的修改——设计规则检查只覆盖制造商的几何规则，不覆盖每个元器件数据手册里的限制。该工作把**硬件设计闭环反馈**补上。与软件工程「测试驱动 agent」的成熟度对照鲜明：agent 能力扩张到哪里，评估基建就欠账到哪里
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
