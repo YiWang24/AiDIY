@@ -3217,6 +3217,18 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1050. **arXiv 2612.27211：给电路板设计的 AI agent 装上单元测试（2026-12-16）** — [Unit Tests for Circuit Boards](https://arxiv.org/abs/2612.27211)：AI agent 已经能设计电路板，但没有单元测试来检查自己的修改——设计规则检查只覆盖制造商的几何规则，不覆盖每个元器件数据手册里的限制。该工作把**硬件设计闭环反馈**补上。与软件工程「测试驱动 agent」的成熟度对照鲜明：agent 能力扩张到哪里，评估基建就欠账到哪里
 
+1051. **OpenAI 证实与 Anthropic、Google DeepMind 进行数周安全协调谈判（2026-12-17）** — [Yahoo Finance/Reuters 报道](https://finance.yahoo.com/technology/ai/articles/openai-anthropic-google-deepmind-discuss-171923921.html)：OpenAI 全球政策负责人 Chris Lehane 在华盛顿简报会上证实，三家 frontier 实验室已就 AI 安全协调进行了数周讨论，焦点是安全标准与独立评估的协调；Lehane 同时表态 OpenAI 认为这类安全信息共享**不需要反垄断豁免**——这是竞对之间协调的敏感法律立场（OpenAI 的主张而非监管裁定）。谈判背景是双重的：Dario Amodei 此前呼吁行业「pace the frontier」（给安全措施与独立评估留出追赶时间），Future of Life Institute 的 Winter AI Safety Index 则批评包括三大实验室在内的八家机构缺乏可信的灾难性风险预案。与 1039/1040 的攻防专用模型竞赛连读：**能力竞赛与协调治理第一次被摆上同一张谈判桌，但「谈判」≠「协议」——目前没有任何签署的标准、共同机制或发展限制被披露**
+
+1052. **Anthropic 用量政策新增「禁止开发密码学攻击」，safeguards 覆盖全部客户（2026-12-08 生效，本周持续发酵）** — [Notebookcheck 报道](https://www.notebookcheck.net/Anthropic-bans-using-Claude-to-break-widely-used-encryption.1472701.0.html)：Anthropic 在 Usage Policy 新增「Do Not Develop Cryptographic Attacks」条款，禁止用 Claude 开发或改进**破解广泛部署密码学**的方法（含 legacy/已弃用方案）及求解其依赖的数学难题；执行 safeguards 部署在 Opus 5.5、Fable 5.2、Mythos 5.2 上，覆盖所有客户——**包括 Cyber Verification Program 里的已审查安全研究人员，无豁免**。防御性任务（加解密集成、密码学代码审计、算法迁移）不受影响。背景：12-05 Anthropic 与 OpenAI 证实各自模型在某些主流加密中发现了弱点，NSA 随后要求限制相关 AI 研究。与 1039 的 Gemini Titanium（防御侧专用模型 + 分级准入）、1040 的 GPT-6 Cyber（攻击侧展示）连读：**网络能力治理正在从「谁能用模型」收紧到「模型能做什么」，且合规闸门开始压到授权红队头上**
+
+1053. **arXiv 2612.29424：FrontierCutBench——端到端视频创作 agent 基准，无人过 60 分（2026-12-17）** — [FrontierCutBench](https://arxiv.org/abs/2612.29424)：225 个真实任务、9 个类别，要求 agent 闭完整个生产循环——理解原始多模态素材、规划剪辑、调用代码/编辑工具、渲染成品；按真值确定性分 L1（程序化判分）/L2（参考引导）/L3（开放rubric）三层。13 个 agent 中**没有一个总分达到 60/100**：Manus 2.0 第一，GPT-6.3-astra（擅长精确修复与 Code2Video 合成）与 Gemini 4 Neon（跨层均衡）紧随其后。关键发现：所有 agent 的**程序化视频生成一致强于真实素材后产与长时程剪辑**——细粒度时空精度与叙事长程控制是下一个瓶颈。与 10.8 节 evaluation 主线连读：多模态 agent 评测正从单帧感知走向「交付成品」的端到端协议，L1/L2/L3 分层真值设计值得做 agent 评测的团队直接借鉴
+
+1054. **arXiv 2612.29437：JoDD——给冻结扩散语言模型加 CRF 头，联合采样填补 token 依赖（2026-12-17，ICLR 2027）** — [Joint Discrete Diffusion](https://arxiv.org/abs/2612.29437)：离散扩散 LM 可以并行生成多个 token，但步内各 token 独立采样，低步数下质量崩塌。JoDD 在冻结扩散骨干上加一个约 10 万参数的线性链 CRF 头建模缺失 token 的**联合分布**，配套低秩上下文参数化与 reveal-all 训练目标（一次给所有缺失 token 打分）。四个冻结骨干上，单头即以**一半步数（1.9 倍吞吐）超过原生解码**，人类评审强偏好于 1.7 倍耗时的微调模型；跨域共享头可扩展到数学与代码。与知识库 LLM 基础主线连读：**「冻结骨干 + 小适配头」的参数高效路线正从判别任务走向解码算法本身**，扩散 LM 的吞吐/质量权衡有了新的工程抓手
+
+1055. **arXiv 2612.29416：SAE 特征的「可执行注释」——LLM 描述在自然频率下坍缩（2026-12-17，ICLR 2027）** — [Executable annotations of SAE features](https://arxiv.org/abs/2612.29416)：稀疏自编码器（SAE）特征在实践中靠 LLM 写的自然语言描述使用，但这些描述按自然发生频率重新评估时 F1 只有 **0.01-0.05**，描述的概念比特征实际触发场景普遍 40-200 倍。论文把「注释特征」重构为学习 token 上下文上的布尔函数，用单调线性阈值函数在三个 GemmaScope 词典的 14.7 万个特征上直接学到 per-token 检测器，在该领域自己的基准上反超 LLM 描述 5-24 倍，且全程无 LLM 参与。与可解释性工程连读：**用 LLM 评估 LLM 的可解释性产物存在系统性偏差**——特征字典的「分层结构」（strata）只有按自然频率评估才能显现，机械可解释性的评估协议本身需要一次重审
+
+1056. **arXiv 2612.29450 + 2612.29444：嵌入降维的 GeoPres 与边缘侧世界模型的 DARC 加速（2026-12-17）** — [On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450)（EACL 2027 Findings）系统比较了事后嵌入降维方法，并提出 GeoPres——一个直接训练来**保持成对距离**的线性映射；结论是简单的事后方法在统计上显著优于更昂贵的非事后方案，对 RAG/检索系统的存储与成本优化有直接指导意义。[DARC](https://arxiv.org/abs/2612.29444)（ICLR 2027）处理视频世界模型的边缘加速：训练无关地把每次新鲜评估同时用作预测锚点与预测校验，在 Jetson AGX Thor 上 **2.4-3.0 倍加速、能耗降 59-70%**。两篇连读：**推理侧的降本正在「表征压缩」与「计算调度」两端同时成熟**，且赢家都是简单、可组合的方法
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
