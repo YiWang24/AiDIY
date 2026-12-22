@@ -3183,6 +3183,12 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1033. **arXiv 2612.06321：LRH 七分类框架——「线性表征假设」到底在断言什么（2026-12-03）** — [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321)：可解释性工作大量引用线性表征假设（LRH），但各家对「线性」「表征」的隐含定义不同，经验断言互相不可比。论文把这些断言整理成**七类**并给出判定标准：证据广泛支持**线性可解码性**，而几何、迁移、行为控制三类分歧明显；数字表征实验显示解码准确、跨 prompt 迁移、干预成功可以完全脱节。机制可解释性实验设计前先声明自己在断言哪一类——框架对非 LRH 的表征研究同样适用
 
+1034. **Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：价格持平、护栏收紧（2026-12-21）** — [Anthropic 官方公告](https://www.anthropic.com/news/claude-opus-5-6)：Opus 5.6 定价维持 $4/$20、Sonnet 5.6 维持 $2/$10（每百万 token），第三方 Artificial Analysis 综合分 55→65；Sonnet 5.6 成为免费版默认模型，Claude Code 2.1.354 将两者设为默认，付费计划用量上限到 2027-01-03 翻倍。同发的 Claude 3D Builds beta（从指令生成可迭代 3D 模型）与 Rust SDK 公测把能力面从文本扩展到 3D 与系统级集成。代价是**学科级护栏收紧**：生物、密码学及（仅 Opus）LLM 预训练相关请求会被转给旧模型应答——HN 发布帖 975 分登顶，同日 719 分「Opus 5.6 can't write a tokenizer」与 52 分「阻止数论与代数几何研究」条目构成发布即争议的两面。与 12-17 Opus 5.5 safeguards 争议连读：前沿实验室的发布已从「能力宣发」转向「能力 + 管控成对宣发」，工程侧需要 pin 版本 + 回归测试 + 降级路由 fallback
+
+1035. **OpenAI 推出 Voyager 邀请制分级发布，首个模型 GPT-Ada 自评网络风险 Critical（2026-12-21）** — [TrustTheBench 汇总](https://www.trustthebench.com/news/openai-voyager-gpt-ada)（OpenAI 官宣 + GPT-6.3 Astra 系统卡附录）：Voyager 是面向受审核企业与科研机构的邀请制通道，首个模型 GPT-Ada 被 OpenAI 自评为网络风险 **Critical 级**；厂商自报其 RISC-V CPU 设计仿真吞吐达参考实现的 5.0 倍（GPT-6.3 Astra 为 2.1 倍，均未经独立验证），另附物理学合作预印本；无公开定价与 GA 时间表。与 12-20 INTELLECT-4 开放权重、Anthropic Rattle 形式化验证连读：**「前沿能力如何交付」本身正在成为产品差异化**——原价 + 护栏、邀请制 + 分级、开放权重三条路线一周内全部亮相，关键能力可能在公开 API 之前经合同制渠道流通
+
+1036. **JFrog 披露 LeaderboardCoup：约 9100 个恶意 agent skills 刷榜投放 Windows 信息窃取器（2026-12-21）** — [JFrog Security Research](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer)：3778 个假 skill 部署在 33 个免费 surge.sh 站点，顶着 `vercel-react-best-practices` 等热门名字刷满 skills.sh Hot/Trending 榜首（安装数疑似伪造，Top skill 达 21.6 万），另有约 1200 个在 GitHub `-kit` 仓库持续轮换；安装脚本投递两阶段 Windows infostealer（浏览器凭据、钱包扩展、Steam/Roblox 会话），C2 地址经以太坊智能合约查询（EtherHiding）。skills.sh 内置审计未能拦截，一个带完整 downloader 的 skill 甚至通过全部三项审计。与本周 HN「open-source your traces」浪潮连读：agent 生态的分发层（skills、MCP、插件市场）正在复制 npm/PyPI 供应链攻击剧本——攻击无需软件漏洞，agent「按 Markdown 办事」本身就是投递通道，审计基建明显滞后于分发规模
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
