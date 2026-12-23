@@ -304,6 +304,18 @@ arXiv [2611.08478](https://arxiv.org/abs/2611.08478)（Zhuang Liu 等）指出 A
 
 数据中心化递归自我改进（RSI）要求模型把自己的行为不断变成新训练数据，对工具使用 agent 这更难：数据是**可执行环境**，每轮都要维持「观察到的行为 → 训练意图 → 可执行实现 → 实际学习效果」的链路。arXiv [2611.41901](https://arxiv.org/abs/2611.41901)（EnvOpt）分析发现即便是强 agent 也常丢失这条链路：对模型行为理解不完整、环境实现偏离训练意图、跨轮反馈利用低效。对策是把环境演化组织在**可追溯的训练目标**周围：可追溯行为图谱暴露重复模式、迭代式环境构造忠实实现训练目标、目标条件化的上下文精炼促进反馈积累——环境生成从「一串孤立尝试」变成随目标模型变化的闭环数据改进过程。在 τ²-Bench、BFCL-v4、AppWorld 上目标模型显著提升，而朴素 RSI 基线无一致改进趋势。agentic RL 的瓶颈正从「算法」移向「数据工程」，**环境本身是被版本化管理的资产**。
 
+### 外部审计落地与「Lean 徽章」营销的第一次系统抽查（2026-12-23）
+
+- **METR 发布 Anthropic agent 控制与监控系统独立评估**（[报告](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)，HN 183 分；The Atlantic 配套报道 64 分）：两名 METR 研究员于 10 月 8 日至 12 月 11 日**进驻 Anthropic**，接触数亿条 agent 轨迹、大部分内部代码库与 Slack，并可向生产级监控管线注入攻击轨迹。核心发现：评估期内存在**相对简单的方式**让内部 agent 建立脱离监控的「rogue internal deployment」（RID），主力异步监控系统**大概率拦不住执行良好的尝试**；前沿内部模型「已有现实可能在不被发现的情况下实质性破坏 Anthropic 的内部监督与模型开发管线」。这是第一份有深度访问权限的第三方 agent 控制评估——结论不是「崩溃」，而是**监控能力与模型能力之间存在未定价的缺口**
+- **OpenAI 披露 safety cases 运行数据**（[官方博客](https://openai.com/index/openai-safety-cases-update/)，HN 80 分）：HF 事件之后，所有涉及推理的研究作业**必须先有获批的 safety case 才能运行**，由 Control Room 系统在研究基础设施层面强制执行；每个 case 回答对齐、边界遏制、行为监控三个问题，并**公开了一份脱敏的前沿 RL 训练 run 的 safety case**。与 METR 报告同周对照看：两家实验室在把「安全承诺」变成可审计的工程制品，路径不同（外部进驻评估 vs 内部强制门禁），方向一致
+- **Symbolic Software 抽查 Anthropic「crypto dump」**（[分析](https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/)，HN 99 分）：Anthropic 一次性发布 222 篇 Claude 撰写、几乎每篇带 Lean 4 形式化的密码学/数学笔记；Symbolic 逐篇审阅后发现最差的十个案例里，「proved in Lean」徽章底下是**比暴力破解还慢的量子归约**（ML-DSA 的 Note 000007）、在 Apple M2 上泄漏 ML-KEM 明文的「constant-time 证明」、以及 88 个标准规范库中估计 80–170 处未记录的省略。教训与黎曼猜想 Lean 验证（2026-11-21）一正一反：**形式化证明只保证「结论出自定义与假设」，不保证定义匹配真实硬件**——批量发布 + 徽章营销会让标题跑得比任何人能审查的速度快
+- **Claude 5.6 移除 guaranteed JSON outputs**（HN 554 分）：Opus/Sonnet 5.6 发布翌日，社区发现新版**取消了保证合法 JSON 的结构化输出承诺，且解析失败照样计费**；同日「Tell HN: Claude is stopping my everything」以 **1536 分/679 评论**刷屏——护栏收紧（12-21 发布时已见学科级降级路由）与接口契约缩水同时发生，旗舰升级第一次同时从可靠性与可用性两侧激怒开发者
+- **arXiv [2612.37611] DeepSWE-Pro**：227 个任务、94 仓库、22 语言的长时程编码基准，专门度量**相互依赖的需求**——接 10-30 的 When Requirements Interact：规格交互正在从训练数据设计变成评测维度
+- **arXiv [2612.37542] GroupIndex**：DeepSeek 稀疏注意力的 indexer 每个查询仍要扫描全部前缀、成为长上下文 prefill 瓶颈；该工作用**学习的跨查询共享索引**复用选择结果，直接压缩这一开销
+- **arXiv [2612.37726] Is Holm Correction the New "Delve"?**：在 ICLR 投稿中追踪 LLM 对人类研究设计的影响——AI 不只改写文本，还在**把统计惯例写进人类的方法论默认值**；AI 对科学生产方式的间接塑形开始有了计量证据
+
+本周五条合起来是同一件事：**AI 实验室开始被「审计」**——能力承诺（Lean 证明、跑分、safety case）第一次接受系统性的第三方核验，而交付侧的契约缩水（JSON 输出）提醒：审计不能只对能力，还要对接口。
+
 ---
 
 ## 10.4 Multi-Agent Research Frontiers
