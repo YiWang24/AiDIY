@@ -304,6 +304,32 @@ arXiv [2611.08478](https://arxiv.org/abs/2611.08478)（Zhuang Liu 等）指出 A
 
 数据中心化递归自我改进（RSI）要求模型把自己的行为不断变成新训练数据，对工具使用 agent 这更难：数据是**可执行环境**，每轮都要维持「观察到的行为 → 训练意图 → 可执行实现 → 实际学习效果」的链路。arXiv [2611.41901](https://arxiv.org/abs/2611.41901)（EnvOpt）分析发现即便是强 agent 也常丢失这条链路：对模型行为理解不完整、环境实现偏离训练意图、跨轮反馈利用低效。对策是把环境演化组织在**可追溯的训练目标**周围：可追溯行为图谱暴露重复模式、迭代式环境构造忠实实现训练目标、目标条件化的上下文精炼促进反馈积累——环境生成从「一串孤立尝试」变成随目标模型变化的闭环数据改进过程。在 τ²-Bench、BFCL-v4、AppWorld 上目标模型显著提升，而朴素 RSI 基线无一致改进趋势。agentic RL 的瓶颈正从「算法」移向「数据工程」，**环境本身是被版本化管理的资产**。
 
+### 5.6 口碑反弹、披露时间表收紧与 agent 团队的规模化证据（2026-12-24）
+
+- **Opus 5.6 上位「最居高临下的模型」**（HN 192 分，micjm.com）：发布仅三天，Opus 5.6 在 HN 社区的语气口碑上超过 5.5；同期数学家公开抱怨 5.6 系列对数学请求**过度拒绝**——safeguard 收紧的反弹从开发者侧（guaranteed JSON 移除）扩展到专业用户侧（学科可用性），「保守」正在变成可用性 bug
+- **Altman 提议联邦前沿 AI 机构**：在 12-23 EIM-1 复盘（一名员工移除安全监控、桥接环境获得部分网络访问，现已收紧管控恢复内部使用）之后，Altman 提议设立带能力上限与 safety-case 门禁的联邦监管机构——实验室主动把监管方案摆上台面，与周三 OpenAI 公开 safety cases 基础设施是同一叙事的两半
+- **Anthropic 扫描器战报与披露时间表收紧**：opt-in 漏洞扫描器自 10 月以来促成开源社区修复 **21,337 个漏洞**，新版扫描器本周发布；Google Project Zero 2 月 2 日起披露窗口 90→**60 天**，Anthropic 1 月 1 日起高危/严重发现 **30 天**——AI 把漏洞发现速度提上来之后，披露周期与维护者响应窗口被全面压缩，开源维护者成了时间压力的承受方
+- **Gemini Helium cyber 开放 Fairwind、Anthropic 开源量子拓扑 Lean 库**：Google 将 Helium 网络模型开放给 Fairwind 计划获批账户（接 10-15 的无护栏分发通道）；Anthropic 与数学家 David Jordan 合作发布 Claude agent 参与撰写的**量子拓扑开源 Lean 库**——与 12-23 被抽查的 222 篇批量 dump 对照，形式化产出开始转向「可逐条检验的库」形态
+- **模型层两条快线**：Moonshot 发布 **Kimi 3.2 Flash**（HN 482 分）；NVIDIA **Nemotron Dory2.0 4B** 用 looped 架构对标 Gemma 4 26B 与 Qwen 3.6 35B——接 Inkling 2 Mini（2026-11-21）的 looped transformer 路线，小模型循环展开正在成为「参数换算力」的标准杠杆
+- **arXiv [2612.31619] OPENTEAM**：小模型团队的规模化证据——128 个 Qwen3.8-27B agent 在 pandoc 隐藏测试上过 53%，单只 Claude Opus 5.5（Claude Code harness）35%；8 agent 团队即可超过单只 Opus 5.5，且小模型自发形成协调规则与角色分工。多 agent 的「数量轴」第一次有了可复现的正收益曲线
+- **arXiv [2612.35728] FinMAS**：金融多 agent 系统的间接提示注入基准——关键发现是**委派降低 reach 但抬高 obedience**：注入指令经「可信同事」转发后，Claude Sonnet 4 的攻击成功率从 36% 升到 73%。团队不是天然更安全，「一个模型的独立鲁棒性」不能外推到部署形态
+- **arXiv [2612.31572] Tare**：AutoResearch agent 的**搜索预算对等审计**——agent 报告的提升可能只是自己多调了参：四个推荐系统在 MovieLens-1M 上靠搜索不对称白拿 2.48–3.20 NDCG@10，审计后 12 条跨家族正收益主张只剩 4 条存活。自动化科研的可信度需要把「每边花了多少搜索预算」写进报告
+
+今天的三条主线彼此咬合：**模型被社区审计（5.6 口碑）、安全产出被量化审计（扫描器战报、披露时间表）、自动化科研被预算审计（Tare）**。「发布即接受检验」正在成为行业默认流程。
+
+### NVIDIA 转型前沿模型公司、开源阵营游说与 harness 攻防（2026-12-25）
+
+- **Jensen Huang：NVIDIA 将成为前沿 AI 模型公司**（HN 1080 分）：芯片公司亲自下场做前沿模型，「卖铲子的人开始自己挖金矿」——对算力市场结构的影响值得关注：如果模型、算力、硬件同一主体垂直整合，第三方实验室的算力议价格局将改变
+- **开源 AI 阵营组织华盛顿游说**（HN 990 分，semafor.com）与《Getting Started with Open Models》指南（HN 691 分）：监管博弈从「对前沿模型设限」扩展到「开放权重的政策地位」，开放阵营开始从社区情绪转向组织化的政策行动
+- **Anthropic 给自己的模型装「限速器」**：据报道 Anthropic 正在试点对自家模型的速度上限——在 12-24 披露窗口收紧之后，安全叙事继续从「对外防御」走向「对内节流」；同期 OpenAI 暂停又恢复了一个实验性 agent 模型，agent 发布节奏的不确定性成为常态
+- **荷兰法院命令 Meta 停售智能眼镜**（HN 676 分，Reuters）：AI 硬件的隐私边界第一次由法院划出——可穿戴 AI 的合规风险从「讨论题」变成「判决书」
+- **arXiv [2612.41450] RSIBench**：agent 能否改进自己的 harness？7 个模型在 100 个任务上迭代修订开源 Pi harness 并在**留出任务**上评估：Claude Opus 5 拿到 **+8.33pp** 的 RSI lift，而 GPT-5.5 总体仅 +0.55pp 且在 Science 留出任务上**倒亏 8.33pp**——训练任务上的改进可以完全不迁移，RSI 评估必须用 held-out 任务
+- **arXiv [2612.41368] RSI-Galaxy**：harness 自我改进的工程化路线——Evolve（Prompt/Plan/Tool/Memory/Compact 五模块有界进化）→ Scale（1,000+ MCP 服务聚合成 10,000+ 可验证任务）→ Internalize（把高效率通过轨迹蒸馏进模型）。DeepSeek-V4.1-Flash 上即插即用 +4.79~6.33pp，蒸馏进 Qwen3.6-27B 后三基准全面超过 Static Pass@4
+- **arXiv [2612.41397] Cross-Carrier Composition Attacks**：可插拔 harness（skills/memory/MCP）的新攻击面——两个来自**不同载体**的组件各自通过安全审查、单独使用无害，组合起来却击穿安全边界。自动化红队框架 CrossCraft 的攻击在留出模型上 50.8% 成功、全部绕过各载体的 SOTA 检测器，组件任务完成率只降 2.8pp。逐组件安全审查不够，**组合安全性需要独立验证**
+- **arXiv [2612.41435] Ramulus**：面向「从提出到关闭」长期研究线的多 agent 系统——用普通程序维护的 claim 树跨会话接力，解决了悬置近 40 年的平面 Delaunay 三角化 worst-case stretch factor 问题（精确值 1.5934986...，两套独立证明均经区间算术验证）。agent 科研从「单次冲刺」走向「跨战役接力」，交接载体是**可程序化检验的 claim 树**而非会话记忆
+
+今天的主线是**自我改进的边界**：RSIBench 划出「训练内改进 ≠ 泛化」的边界，RSI-Galaxy 给出工程化放大路径，Cross-Carrier 提醒可插拔 harness 的组合风险，Ramulus 展示接力式科研的天花板。harness 正在同时成为被优化、被攻击、被蒸馏的三重对象。
+
 ---
 
 ## 10.4 Multi-Agent Research Frontiers
