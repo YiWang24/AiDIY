@@ -919,6 +919,17 @@ public class EmergencyStopService {
 
 ---
 
+### 前沿研究：judge 会被操纵，决策模型放大了这件事（2026-12-24）
+
+safety-guards 里大量机制依赖「让 LLM 当裁判」：guardrails 打分、输出审核、agent 行为评估。arXiv [2612.41429](https://arxiv.org/abs/2612.41429)（Auditing LLM-as-a-Judge Biases in Decision Models）给这类依赖补了一个关键提醒：**决策模型（System One judge）按概率阈值直接触发行动**，任何移动概率的 cue 都不再是「偏好偏移」而是「行为翻转」。生成式 judge 已知的经典偏差——位置偏好、多数偏好、权威偏好——在决策场景里被阈值机制放大，审计方法需按「cue → 概率 → 阈值 → 行动」的链路追溯，而不是只统计答案一致性。
+
+对生产系统的启示：
+
+- 凡是以 judge 分数过阈值触发自动动作的环节，应把 judge 的偏差敏感性当作**安全参数**纳入审计与回归测试
+- judge 的输出分布漂移（模型升级、prompt 变更）可能静默改变触发率——保留决策样本供事后重放
+
+---
+
 ## 6.5 Key Takeaways
 
 ### Multiple Layers of Protection
