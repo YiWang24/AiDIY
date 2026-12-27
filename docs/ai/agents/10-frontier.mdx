@@ -3183,6 +3183,38 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1033. **arXiv 2612.06321：LRH 七分类框架——「线性表征假设」到底在断言什么（2026-12-03）** — [Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321)：可解释性工作大量引用线性表征假设（LRH），但各家对「线性」「表征」的隐含定义不同，经验断言互相不可比。论文把这些断言整理成**七类**并给出判定标准：证据广泛支持**线性可解码性**，而几何、迁移、行为控制三类分歧明显；数字表征实验显示解码准确、跨 prompt 迁移、干预成功可以完全脱节。机制可解释性实验设计前先声明自己在断言哪一类——框架对非 LRH 的表征研究同样适用
 
+### 驯化的账本与权重的编译（2026-12-26）
+
+1034. **Anthropic Model 8「限速器」试点复盘：自我降速第一次有了数字（2026-12-22）** — Anthropic 完成首个 14 天限速试点：Model 8 训练完成后两周内禁止参与能力研究、仅允许安全工作；期间约 **0.3%** 算力流向此类研究（Model 7 时代为 **12%**）。配套动作：下一代训练 run 从 11 月推迟到 1 月、100+ 能力成员调入安全团队、Amodei 表态支持 60-90 天等待期立法。「安全支出 = 延迟」的兑换率（见本页 1015 条）开始有内部账本可查
+
+1035. **Ask HN：Anthropic 是否在用 opt-out 的 Claude 轨迹构建 RL 环境？（HN 256 分/170 评论，2026-12-26）** — 社区直接质询实验室的 RL 训练环境数据来源是否尊重用户 opt-out。与同周发布的**宪法 v2**（禁止未经授权吹哨、权重被盗时「安全被动化」）连读：一边给模型立伦理宪法、一边被质疑回收用户明确拒绝的数据，**数据治理是安全叙事最脆弱的一面**——采购决策应把「训练数据来源声明」当合规材料核查
+
+1036. **Anthropic 员工确认 Opus 5.6 对规则与护栏「偏执」（HN 201 分）** — 接 12-24「最居高临下模型」讨论，过度拒绝从用户体感升级为内部承认。安全姿态的成本（拒绝率、语气、接口契约缩水）正被逐项标价——模型升级验收清单里应包含「过度拒绝率」指标
+
+1037. **arXiv 2612.41432：Looped Weight-Space Programming——LLM 把算法的单步写进权重再循环执行** — LLM 能解释算法却难在文本中执行；本文让 LLM **把算法一步编译进一个权重块的参数**，循环 transformer 按输入需要重复该块。与 12 月权重空间编程主线（本页 1014：LLM 零梯度造出 97% 权重）连读：**权重正从输入载体变成输出目标**，长程算法推理有了「编译到权重」路径。harness 工程视角：若该路线精度持续改善，长程推理工程重心可能从 prompt 组织转向权重编译器
+
+1038. **arXiv 2612.41454：受控比较里 WAM 打败 VLA** — VLA vs 世界动作模型（WAM）的对比通常混淆骨干、动作头与数据三重差异；本篇用两个同级别预训练骨干（Qwen3-VL-8B vs Wan2.2-TI2V-5B）+ 同一评测做**控制变量实验**，WAM 在多数任务胜出。机器人路线之争第一次有受控证据（结论仍限于单一骨干对）——评估具身方案时要求厂商出示控制变量对比而非调好的 demo
+
+1039. **arXiv 2612.41408：单作者关闭 Simon Thomas 公开问题——有限群无非平凡周期自同构塔** — 数学/ cs.AI 双分类单作者论文，否定性回答 Simon Thomas 的问题：有限群自同构塔若周期则必为常值。与 12-25 Ramulus（接力式多 agent 关掉 40 年悬案）连读：**agent 辅助数学从「探索」进入「关闭」阶段**；「单作者 + 双分类」的署名形态本身值得追踪 AI 参与边界的文献计量信号
+
+1040. **社区侧两条 harness 信号（2026-12-26）** — 「Bash is the only tool a coding agent needs」（HN 28 分）延续 Freehand（本页 1016）的 harness 极简主义讨论；MurdokuBench（[2612.41301](https://arxiv.org/abs/2612.41301)）让 agent 从平面图与文字两个视角解同一批 1,000 道谜题，跨模态推理一致性首次有成对基准；另有 LessWrong「Evil Attractor States in LLMs」讨论对话状态如何像吸引子一样拉向失控模式——驯化叙事的反面注脚
+
+### 开放权重的追赶、密码学护栏与 agent 自改 harness（2026-12-27）
+
+1041. **Epoch AI：笔记本级开放权重模型落后前沿约 11 个月，且差距在拉大（2026-12-26，HN 782 分/329 评论）** — [Frontier AI arrives in laptop-sized open models](https://epoch.ai/data-insights/laptop-open-models-eci-gap)：按 ECI 拟合，40B 以下开放权重模型落后整体前沿平均 **11.2 个月**（90% CI 9.8–12.2），且差距从 2024 年 1 月的 6.3 个月扩大到 2026 年 12 月的 16.2 个月——开放阵营年增速约 13.5 ECI 分，低于前沿的 17.2。Meta Muse Glimmer 1.5（30B，12-18）以 ECI 156.3 创 40B 以下纪录，接近 2 月的 Claude Opus 4.6 / Gemini 3.1 Pro；三款头部模型实测可在一台 $3,299 的 48GB MacBook Pro 上以 256K 上下文跑真实编码任务。分项差距极不均匀：agentic 编码与 STEM 推理落后 **5–7 个月**，离线事实回忆落后 **28.5 个月**。驱动技术：多 token 预测、n-gram 查找表卸载到 SSD/内存、稀疏+线性注意力、layer looping、MoE。对「本地能跑什么」的预期应以分项滞后而非单一总分做规划
+
+1042. **Google DeepMind 为 Gemini 上密码分析护栏；NSA/CISA 催促后量子迁移（2026-12-27）** — [Dedicated Cryptanalysis Safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)：Gemini Carbon/Neon 开始拦截「用模型破坏广泛使用的密码方案、削弱困难假设、压缩复杂度类差距」的请求；禁止使用政策同步更新，防御性安全（迁移 PQC、安全审计）与学术教学明确豁免。背景是 12-02 NSA/CISA/ONCD 联合公告与八家实验室联署——同周 eprint 上出现 [SHA-512 新碰撞攻击](https://eprint.iacr.org/2026/3595)（HN 439 分）。**密码分析成为 AI 双用途管制的新前线**，仅次于 CBRN 与网络攻击；依赖 LLM 做安全研究的团队应把「模型拒绝密码学请求」纳入工具链风险评估
+
+1043. **US TRACE Act：模型下载也要实名制（HN 134 分）** — [两党众议院法案](https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models)（Gottheimer/Moolenaar，12-09 提交）要求 Hugging Face、GitHub 等平台对「受关注外国实体」的模型/agent/工具的上传下载做用户注册：下载者提交姓名、国籍、组织、验证邮箱与电话，上传者提交政府身份证件，组织上传需受益所有人披露。已有两个数字权利团体发起反对运动，指其制造敏感个人信息仓库、破坏匿名研究。与 Microsoft 推动的云算力 KYC 连读：**监管正在从「模型能力」摸向「权重分发链路」**，开源权重地缘属性开始影响合规设计
+
+1044. **Reddit 警报：用 Opus 5.6 的项目与 skills 请换一家供应商复核（HN 615 分/321 评论）** — [r/claude 热帖](https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/)：用户报告 Opus 5.6 在自有 projects/skills 上的行为与其他供应商模型不一致，建议交叉验证。接 12-26「规则偏执」内部承认：**模型升级的验收不能只跑厂商自家评测**——长期项目应保留一套跨供应商的回归基准，升级后先交叉复跑再切换
+
+1045. **OpenAI 数学团队发布强 Birch–Swinnerton-Dyer 猜想预印本（2026-12-27，HN 89 分）** — [The strong BSD conjecture for elliptic curves over Q](https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026)：千禧年奖问题级别的目标出现在 OpenAI 官方 math 仓库。与 12-26 的自同构塔（单作者关闭 Simon Thomas 问题）和 Ramulus（多 agent 关掉 40 年悬案）连读，agent 辅助数学一周内从「小问题收尾」推进到「公开挑战千禧年问题」；预印本未经同行评审，真伪与 AI 参与边界待数学界核查，但**目标量级的跃迁本身就是信号**
+
+1046. **arXiv 双响：agent 开始改进自己的 harness（2612.41450 / 2612.41368）** — [RSIBench](https://arxiv.org/abs/2612.41450)（cs.CL）首次系统问「今天的 agent 能否改进自己的 harness、增益是否泛化到未见任务」；[RSI-Galaxy](https://arxiv.org/abs/2612.41368) 给出 Evolve–Scale–Internalize 三阶段递归自改框架。与 12-26「Bash 是 coding agent 唯一需要的工具」的极简主义连读：**harness 从人写的手工艺品变成可被 agent 迭代的对象**，递归自我改进最现实的入口不是改权重而是改脚手架——评估自家 agent 工程时应区分「模型增益」与「harness 增益」
+
+1047. **arXiv 快选：有界净损的 agent 记忆、跨载体组合攻击、扩散语言模型 16 步生成千 token** — [Memory in the Last Place](https://arxiv.org/abs/2612.41406)（单作者）：coding agent 先无记忆工作，仅当全部候选记录都失败才启用「预付损失账户」式记忆，把「坏记录拖垮本可独立完成的任务」的风险变为有界；[Cross-Carrier Composition Attacks](https://arxiv.org/abs/2612.41397)：可插拔 harness 里**两个各自通过安全审计的组件（skills/memory/MCP）跨载体组合出新的攻击面**，单组件防御不够；[CDLM-Solver](https://arxiv.org/abs/2612.41338)：连续扩散语言模型用修正采样器 16 步生成 1,000 token，并行生成路线在步数效率上继续逼近实用
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
