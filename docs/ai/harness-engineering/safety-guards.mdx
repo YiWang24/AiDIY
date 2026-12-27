@@ -930,6 +930,16 @@ safety-guards 里大量机制依赖「让 LLM 当裁判」：guardrails 打分�
 
 ---
 
+### 前沿研究：密码学成为 AI 护栏新前线，可解释性找到「金丝雀」神经元（2026-12-27）
+
+本周三条线在 safety-guards 语境下交汇。其一，Google DeepMind 为 [Gemini Carbon/Neon 上线密码分析护栏](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)：拦截「破坏广泛使用的密码方案、削弱困难假设、压缩复杂度类差距」的请求，防御性安全（PQC 迁移、安全审计）与学术教学豁免——AI 双用途管制清单在 CBRN、网络攻击之后新增密码分析条目。背景是 12-02 NSA/CISA/ONCD 联合公告、八实验室联署，以及同周 eprint 的 [SHA-512 新碰撞攻击](https://eprint.iacr.org/2026/3595)（HN 439 分）。
+
+其二，LessWrong 的 [Qwen3-32B 缓冲区溢出检测实验](https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b)（HN 192 分）给「模型到底怎么判漏洞」第一次做了机制级解剖：用「程序双胞胎」（仅一个 token 之差的漏洞/修复对）锁定 56 个神经元的紧凑簇（55/56 集中在 64 层的 35–48 层），消融可移除 64–82% 的判定差；单个 L47.N7575 神经元以 AUROC 0.77 区分 Juliet 数据集的漏洞对（模型整体 0.83），但它「宣布判决而不计算判决」——作者称之为金丝雀。更关键的是：**对该簇做反向权重编辑后，模型写代码的方式本身改变了**——安全概念在权重里有可定位、可编辑的物理载体。对 guardrails 的启示：行为级红队之外，权重级审计（定位安全相关簇、监控其在微调/量化后的漂移）开始可行。
+
+其三，arXiv [2612.41397](https://arxiv.org/abs/2612.41397)（Cross-Carrier Composition Attacks）揭示可插拔 harness 的新攻击面：**两个各自通过单载体安全审计的组件（skills、memory、MCP 工具）跨载体组合后可绕过全部单组件防御**。安全审查的单位必须从「组件」升级到「组合」——每个新 skill 与现有 memory/MCP 的交集都应重审。
+
+---
+
 ## 6.5 Key Takeaways
 
 ### Multiple Layers of Protection
