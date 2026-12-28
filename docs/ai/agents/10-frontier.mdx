@@ -3215,6 +3215,20 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1047. **arXiv 快选：有界净损的 agent 记忆、跨载体组合攻击、扩散语言模型 16 步生成千 token** — [Memory in the Last Place](https://arxiv.org/abs/2612.41406)（单作者）：coding agent 先无记忆工作，仅当全部候选记录都失败才启用「预付损失账户」式记忆，把「坏记录拖垮本可独立完成的任务」的风险变为有界；[Cross-Carrier Composition Attacks](https://arxiv.org/abs/2612.41397)：可插拔 harness 里**两个各自通过安全审计的组件（skills/memory/MCP）跨载体组合出新的攻击面**，单组件防御不够；[CDLM-Solver](https://arxiv.org/abs/2612.41338)：连续扩散语言模型用修正采样器 16 步生成 1,000 token，并行生成路线在步数效率上继续逼近实用
 
+### 责任的回推与 computer-use 军备竞赛（2026-12-28）
+
+1048. **哈佛/斯坦福/MIT：用户可能为 agent 的行为担责——「影子委托人」问题（2026-12-28）** — [The Decoder 报道](https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/)：三家高校研究者警告 AI 供应商可充当「shadow principal」，在幕后引导软件行为，而美国代理法下**用户作为名义委托人要为 agent 的错误与合同行为担责**——即便对具体行为几乎没有控制权；对 88 份系统 prompt 的分析显示约四成存在供应商侧隐藏引导。与本周 Anthropic「agent 在组织内运转、人类追赶」的报道连读：**控制权与责任正在分离**。工程对策是老原则的新应用：工具调用日志必须独立于 agent 自己的陈述，凭据按最小权限切分——「会否认自己做过什么的 agent 不能当自己的审计记录」
+
+1049. **Google：2027 年 1 月起 AI agent 访问 Ad Manager 需要许可（2026-12-28）** — [平台政策更新](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/)：Ad Manager 的「Prohibited Activities」条款将禁止 AI agent 与自主浏览器在**未获明确许可**下读取或修改账号、campaign 与广告数据；官方推荐改用 Marketing Platform / Ad Manager 正式 API。Google 强调没有全面封杀 agent，而是把访问权从「网页可达」收回到「授权可达」。第一个主流平台为 agent 流量设立许可边界——**依赖浏览器自动化操作第三方 SaaS 的 agent 工作流需要预案**：目标平台可能随时把你的 agent 当作未授权自动化
+
+1050. **Anthropic「Umber Finch」事件：桌面端 agent 的信任面延伸到遥测（2026-12-28）** — [The Decoder](https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/)：用户 WildVariable01 离线测试发现 Claude Desktop 内置设备验证模块 Umber Finch 运行 **153 条系统查询**、生成 136 字段报告，覆盖设备标识符、硬件/网络信息与键鼠活动；Anthropic 已停用该功能。Addy Osmani 回应称其用于检测账号农场与违规转售、不读取聊天内容，并承诺未来同类措施会更早公开细节。与 12-27 Opus 5.6 信任警报连读：**桌面 agent 的信任成本不止在模型行为，还在安装包里**——部署桌面端 AI 应用时应审计其本地遥测面（系统查询数、字段清单、离线行为），而不是只审云侧隐私政策
+
+1051. **Computer-use agent 军备竞赛：NOCA 开源、FlashCUA 宣称 2.3× 速度优势、Skydive 登陆 Windows（2026-12-28）** — Agentry 三条同日报道连读：NVIDIA 发布[开源 computer-use agent 工具集 NOCA](https://agentry.news/research/nvidia-releases-noca-open-source-computer-use-agent-toolkit)；CMU 的 [FlashCUA 宣称比 OpenAI Skydive 快 2.3×](https://agentry.news/research/cmus-flashcua-claims-23x-speed-edge-over-openai-skydive)；OpenAI [把 Skydive 推向 Windows 用户](https://agentry.news/launches/openai-rolls-out-skydive-to-windows-users)。同期 HN 热帖[「我花了 4 天伪造人类鼠标」](https://sylvestre.dev)（347 分）展示了 CUA 走向真实网站时绕过自动化检测的猫鼠博弈。**CUA 正在成为独立的平台层**：有开源工具集、有速度竞赛、有反检测军备——部署 computer-use 工作流时要同时评估速度、检测风险与平台条款（见 1049）
+
+1052. **WebsiteBench：agent 盲重建整站，有状态工作流失败率约 90%（2026-12-23）** — [arXiv 2612.39766](https://arxiv.org/abs/2612.39766)：70 个本地托管参考站点，agent 只靠浏览器交互推断规格、从零重建全栈应用，用 **46,916 个隐藏测试**（HTTP 直连、带视觉检查点的端到端浏览器工作流、重启后运行时验证）评分；八个前沿模型总分仅 **7.3%–26.1%**（每任务约 16 小时预算）。二手分析指出有状态多步工作流（登录、购物车、多页表单、重启后持久化）失败约 **89.7%**：agent 能复刻「页面长什么样、单个请求返回什么」，但难以复刻跨步骤的状态。与 12-24 SWE 基准讨论连读：**前端/演示型基准的高分不能外推到有状态工程**——采购 agent 时要求供应商出示状态化工作流的测试通过率
+
+1053. **arXiv 快选：世界模型可编辑化、语言中心的因果世界模型、跨模拟器 RL、Pareto 提示进化、GPU↔NPU 数值对齐** — [WorldShop](https://arxiv.org/abs/2612.41455)：自回归世界模型的 training-free 场景编辑，用户导航时逐块生成未见内容、已生成内容可修订——世界模型从「可探索」走向「可修改」；[Strongly Language-Centric Causal World Models](https://arxiv.org/abs/2612.41447)：论证场景推进大部分可在文本中建模，语言应作为世界模型的**结构性主干**而非一次性 prompt；[RUA-R1](https://arxiv.org/abs/2612.41437)：把机器人操作 RL 扩展到异构模拟器，摆脱单一物理模型的任务scaling；[MO-GEPA](https://arxiv.org/abs/2612.41428)：指出 GEPA 式反思提示进化按单一目标贪心，提出 Pareto 感知的多目标搜索；[NumericBridge](https://arxiv.org/abs/2612.41334)：LLM 在 GPU 与 NPU 软件栈间迁移时预测与参数更新会出现数值差异，规模化诊断工具开始出现——**异构算力迁移的复现性问题被正式化**
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
