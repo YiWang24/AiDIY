@@ -919,6 +919,35 @@ public class EmergencyStopService {
 
 ---
 
+### 前沿研究：judge 会被操纵，决策模型放大了这件事（2026-12-24）
+
+safety-guards 里大量机制依赖「让 LLM 当裁判」：guardrails 打分、输出审核、agent 行为评估。arXiv [2612.41429](https://arxiv.org/abs/2612.41429)（Auditing LLM-as-a-Judge Biases in Decision Models）给这类依赖补了一个关键提醒：**决策模型（System One judge）按概率阈值直接触发行动**，任何移动概率的 cue 都不再是「偏好偏移」而是「行为翻转」。生成式 judge 已知的经典偏差——位置偏好、多数偏好、权威偏好——在决策场景里被阈值机制放大，审计方法需按「cue → 概率 → 阈值 → 行动」的链路追溯，而不是只统计答案一致性。
+
+对生产系统的启示：
+
+- 凡是以 judge 分数过阈值触发自动动作的环节，应把 judge 的偏差敏感性当作**安全参数**纳入审计与回归测试
+- judge 的输出分布漂移（模型升级、prompt 变更）可能静默改变触发率——保留决策样本供事后重放
+
+---
+
+### 前沿研究：密码学成为 AI 护栏新前线，可解释性找到「金丝雀」神经元（2026-12-27）
+
+本周三条线在 safety-guards 语境下交汇。其一，Google DeepMind 为 [Gemini Carbon/Neon 上线密码分析护栏](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)：拦截「破坏广泛使用的密码方案、削弱困难假设、压缩复杂度类差距」的请求，防御性安全（PQC 迁移、安全审计）与学术教学豁免——AI 双用途管制清单在 CBRN、网络攻击之后新增密码分析条目。背景是 12-02 NSA/CISA/ONCD 联合公告、八实验室联署，以及同周 eprint 的 [SHA-512 新碰撞攻击](https://eprint.iacr.org/2026/3595)（HN 439 分）。
+
+其二，LessWrong 的 [Qwen3-32B 缓冲区溢出检测实验](https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b)（HN 192 分）给「模型到底怎么判漏洞」第一次做了机制级解剖：用「程序双胞胎」（仅一个 token 之差的漏洞/修复对）锁定 56 个神经元的紧凑簇（55/56 集中在 64 层的 35–48 层），消融可移除 64–82% 的判定差；单个 L47.N7575 神经元以 AUROC 0.77 区分 Juliet 数据集的漏洞对（模型整体 0.83），但它「宣布判决而不计算判决」——作者称之为金丝雀。更关键的是：**对该簇做反向权重编辑后，模型写代码的方式本身改变了**——安全概念在权重里有可定位、可编辑的物理载体。对 guardrails 的启示：行为级红队之外，权重级审计（定位安全相关簇、监控其在微调/量化后的漂移）开始可行。
+
+其三，arXiv [2612.41397](https://arxiv.org/abs/2612.41397)（Cross-Carrier Composition Attacks）揭示可插拔 harness 的新攻击面：**两个各自通过单载体安全审计的组件（skills、memory、MCP 工具）跨载体组合后可绕过全部单组件防御**。安全审查的单位必须从「组件」升级到「组合」——每个新 skill 与现有 memory/MCP 的交集都应重审。
+
+### 前沿研究：责任回推、桌面遥测与有状态工作流的可审计性（2026-12-28）
+
+其一，哈佛/斯坦福/MIT 研究者的[「影子委托人」分析](https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/)：供应商在系统 prompt 层幕后引导 agent 行为，法律责任却沿代理关系落到名义上的用户头上（对 88 份系统 prompt 的分析显示约四成存在供应商侧引导）。对 agent 工程的直接要求：**工具调用日志独立于 agent 自述、凭据最小权限、供应商侧隐藏指令纳入审计范围**——控制权与责任分离时，日志是唯一站在你这边的证据。同日韩国关税厅遭疑似 AI 参与的攻击、约 86 万人信息受影响的报道，把「agent 时代的攻击溯源」又推进一步。
+
+其二，Anthropic「Umber Finch」事件（[The Decoder](https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/)）：Claude Desktop 的隐藏设备验证模块离线可观测到 153 条系统查询、136 字段报告（设备标识符、硬件/网络、键鼠活动），曝光后已停用；官方口径是反账号农场、不读聊天。安全启示：**桌面 agent 的信任面在安装包里，不在隐私政策里**——部署前应审计本地遥测面（系统调用清单、字段数、离线行为），遥测披露应与模型行为披露同一标准。
+
+其三，两条能力/边界信号：Google 宣布 2027 年 1 月起 AI agent 与自主浏览器访问 Ad Manager 需明确许可（[政策](https://support.google.com/platformspolicy/answer/3013851?hl=en)），平台开始为 agent 流量设立许可边界；[WebsiteBench](https://arxiv.org/abs/2612.39766)（2612.39766）显示 agent 盲重建整站时总分仅 7.3%–26.1%，**有状态多步工作流（登录/购物车/重启后持久化）失败约 90%**——guardrails 与人工审批闸门的布点应优先覆盖有状态写操作，而不是均匀撒在只读浏览上。
+
+---
+
 ## 6.5 Key Takeaways
 
 ### Multiple Layers of Protection
