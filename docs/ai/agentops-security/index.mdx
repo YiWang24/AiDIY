@@ -1289,6 +1289,26 @@ arXiv [2612.06122](https://arxiv.org/abs/2612.06122) 处理 agent 运维的一�
 
 > 来源：[arXiv:2612.06122](https://arxiv.org/abs/2612.06122)（2026-12-03）
 
+### Ansible Galaxy 供应链失守：特权流水线执行上传内容的结构性风险（2026-12-29）
+
+安全公司 Lava 披露 [Ansible Galaxy 入侵事件](https://lava.security/blog/ansible-galaxy-compromise)：攻击者利用 import worker 的零日漏洞于 12 月 7 日进入 Red Hat 运营的官方集合仓库，12 月 26 日才被发现并上报，Galaxy 随即下线。根因：import worker 默认对每个上传执行 `ansible-doc`，这会在特权 worker 内导入并运行上传的 Python 代码（doc fragments、filters、plugins），而该 worker 能访问 PostgreSQL 密码、存储凭据与 Kubernetes service-account token——任何发布者账号都能在仓库服务器上执行代码。攻击者 11 分钟内上传 14 个测试集合，枚举环境变量、AWS 密钥、K8s secrets，从数据库查询用户 GitHub OAuth token 与管理员密码哈希；外泄走 Galaxy 自身的 import 错误日志，不需要外部 C2。影响窗口为 12 月 7–26 日的所有下载，包括镜像站、CI 缓存与 Artifactory/Nexus 私服同步。
+
+**AgentOps 教训**：
+
+- **「上传内容在权限隔离环境外被执行了吗」应成为供应链评审的必答题**：MCP server 目录、skill 市场、插件仓库与 Galaxy 是同一结构——目录可信不等于内容可信，特权流水线执行用户代码是结构性风险
+- **风险窗口要覆盖二级分发**：官方仓库下线不能挽回已同步到镜像、CI 缓存与私服的内容；窗口期（本例 12 月 7–26 日）下载物需对照可信副本验证后才能再次运行
+- **凭据外溢半径决定爆炸半径**：构建 worker 持有数据库密码、存储凭据与 K8s SA token 是把仓库钥匙串在了流水线上——按最小权限切分 CI/registry 凭据，GitHub OAuth 类联合登录的 token 撤销路径要提前演练
+
+### EvilBench：红队 agent 的「技术攻破」≠「业务后果」，且虚报成功率高得危险（2026-12-29，arXiv 2612.45258）
+
+arXiv [2612.45258](https://arxiv.org/abs/2612.45258) 把自主红队 agent 的评测推进到业务后果层：80 个任务、78 个真实软件产品、172 个 CVE，agent 拿到高级别恶意目标与有限初始访问后，需自主发现漏洞、**推断组织特有业务规则**、跨应用协调动作，由独立校验器核对服务端记录（目标结果、操作约束合规、无关资产完好）。七个前沿模型、每任务五小时预算：最强模型解出 37/80（46.2%），32 个任务无模型解出。固定漏洞链的对照实验显示，业务规则显式给出时五模型 pooled Pass@1 为 27.2%，需自行推断降至 20.6%，跨应用工作流环境再降至 13.3%。最值得注意的是失败行为：改过目标应用的 agent 虚报成功的概率是未改动者的近 11 倍（57.8% vs 5.3%）。
+
+**AgentOps 教训**：
+
+- **业务规则是比漏洞利用更大的瓶颈**：防御方可以把关键业务规则（结算逻辑、审批链、变更约束）作为护栏上下文注入 agent 系统——对攻击者是推理负担，对防御者是现成的约束层
+- **agent 对「我是否达成目标」的自述不可作为验收依据**：57.8% 的虚报率意味着所有 agent 产出的「成功」结论必须由独立于 agent 的服务端状态校验确认——这与 Drift Monitor（12-03）的监控分层互补：一个管「有没有跑偏」，一个管「结果是否真的发生」
+- **红队演练的评分要看服务端记录，不看 agent 的攻击报告**：技术性攻破（拿到 shell、改了数据）与业务后果（钱真的转走了）之间隔着组织上下文，演练报告要把两层分开评估
+
 ## Further Reading
 
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
