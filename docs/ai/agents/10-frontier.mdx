@@ -3195,6 +3195,22 @@ Nadella 同时描绘了编程的未来愿景：开发者将不再编写代码，
 
 1039. **arXiv 2612.44789：Language as an Attack Surface——多语言 RAG 的语言分配投毒（2026-12-28）** — [Language-Allocation Poisoning](https://arxiv.org/abs/2612.44789)：多语言 RAG 的 reranker 倾向优先与 query 同语言的段落，于是**同一段错误信息只要用 query 的语言写一份**，就能获得不成比例的影响力。跨语言检索的「语言偏好」从效率优化变成了可利用的攻击面。对多语 RAG 工程的启示：rerank 阶段做语言去偏（按相关性而非语言排序）、对检索段落做跨语言一致性校验，是低成本的第一道防线
 
+1040. **arXiv 2612.48915：EviMap——agent harness 的「修复」需要独立复测（2026-12-30）** — [EviMap](https://arxiv.org/abs/2612.48915) 问了一个自我改进研究最该问的问题：agent 改了 harness 之后任务通过了，**不改是不是也能通过**？独立复测 OfficeQA 上 63 个「表面修复」：其中 23 个案例此前所有尝试全部失败——即便在这组里，原始 harness 六次新试验的平均通过率仍有 **31.9%**。大量「修复收益」其实是采样方差。EviMap 把任务历史做成共享证据地图（evidence map）来引导编辑、把整体收益与单点修复分开评估，三次搜索内 mean test accuracy 比 Meta-Harness 基线高 6.3（OfficeQA）/ 8.6（BrowseComp-Plus）个百分点。与 harness-engineering 章节的评测方法连读：**agent 自我改进的准入标准必须包含独立复测**，单次通过不构成修复证据
+
+1041. **arXiv 2612.48821：SkyCUA——快慢双速的实时 computer-use agent（2026-12-30）** — [SkyCUA](https://arxiv.org/abs/2612.48821)：CUA 每次点击前都生成推理 trace，在实时游戏等反应型任务里延迟不可接受。方案是共享冻结骨干上的**快慢双速**：学习式 thinking slots + 结构化输出头让快策略单次前向直接出点击；把慢教师的**执行前隐状态蒸馏进快动作槽**，快策略不生成理由也能获得「想过」的表征；协作路由把困难步骤交回慢模型、留下短计划供后续快步执行。桌面/网页/移动任务上一致降低推理时延，多数多步基准超过原生推理。与 12-29 的 EchoCUA（token+截图双通道投机）连读：CUA 的延迟优化已经形成「投机 / 蒸馏 / 路由」三条路线，实时化是本周的明确方向
+
+1042. **arXiv 2612.48925 + 2612.48986：上下文管理的两端——记忆该留什么、压缩该看什么（2026-12-30）** — 两篇同日的上下文/记忆论文恰好覆盖输入端与写入端。[SAVOR](https://arxiv.org/abs/2612.48925)（Learning What to Keep）把长时程 agent 的记忆保留形式化为**固定预算下的在线语义留存**：每条新记忆必须驱逐一条旧记忆才能入住，而此刻并不知道未来任务需要什么。三个长对话基准上**最优固定启发式随数据流变化**——没有万能保留规则；SAVOR 用轨迹结束后的单步 hindsight（删掉它，剩余记忆还能支持几个未来任务）生成成对监督训练保留策略，在 LoCoMo/PersonaMem-v2/PerLTQA 分别关闭 37.8%/39.3%/59.4% 的 random-to-oracle 差距。[WriteAlign](https://arxiv.org/abs/2612.48986) 则指出注意力权重只说明「看哪里」，不说明「写进了残差流什么」：把每个句子的 attention write 投影到最优邻 token 的 logit 梯度上（免训练、免反传、每个窗口一次 prefill），与预测更对齐的写入更可能携带证据，1500-token 预算下 LongBench 排名第一、TTFT 降 15%。合起来读：**上下文工程正在从启发式规则走向可训练的保留/压缩策略**，与 12-03 的 NoteTaker（记忆更新策略可 RL）同一条线
+
+1043. **arXiv 2612.49083：Meta-Rubrics——没有评测器的开放任务，让 agent 自己发现评分标准（2026-12-30）** — [Meta-Rubrics](https://arxiv.org/abs/2612.49083)：RL 与推理时搜索的进展依赖 verification-generation gap（验证比生成容易），但开放任务里「什么是成功」本身要先推断出来。论文把这个问题形式化为 **reward discovery**：rubric 生成器从少量环境交互中推断自然语言评分标准，LLM judge 按标准给候选轨迹打分并给出准则级反馈，两者联合优化——在部署时**自造 VG gap** 再用它引导策略适配。对 agent 工程的启示：evaluator 缺位不是放弃优化的理由，而是先优化「评价标准」本身；与 10.8 节 evaluation 章节的 LLM-as-judge 连读
+
+1044. **arXiv 2612.48948 + 2612.48936：agent 的两道验证——「再看一眼」的时机与形式化协议（2026-12-30）** — [When a Second Look Helps](https://arxiv.org/abs/2612.48948) 把工具调用的「执行前检查」拆成时机与信息两个变量做受控实验：检查在**第一次错误发生之前**才有用、之后收益骤减；更关键的是信息量——在 BFCL 上对同样的调用集合，「无信息的一眼」只提升 3 个点，「直接换成正确调用」提升 39 个点；环境本会拒绝的调用提前展示报错有用，而**不会报错的错误调用没有任何可部署线索稳定有效**。用这些发现构建的检查把 Qwen3-8B 的 BFCL 成功率从 18.1% 提到 39.3%。[ProtoGuard](https://arxiv.org/abs/2612.48936) 则从另一头入手：多 agent 工作流图的结构/类型检查不保证交互安全（死锁、决策不传播、抢跑），它用**多方可会话类型（MPST）**让 LLM 起草全局协议、形式校验后派生角色契约，运行时用确定性监控 + 投递前门控强制执行，任务决策仍留给 agent。两篇互补：单 agent 靠「检查的时机与信息设计」，多 agent 靠「协议的形式化保证」——验证正在成为 agent 系统的一等架构层
+
+1045. **arXiv 2612.49102：多 agent 潜在通信的隐状态结构——「私有特征」标签经不起检验（2026-12-30）** — [Understanding Hidden-State Structure for Latent Communication](https://arxiv.org/abs/2612.49102)：多 agent LLM 的潜在通信方法常把隐状态切成共享/私有分量，但「私有」是否真携带 agent 特有信息很少被检验。三个同模型 agent 在 GSM8K/MATH 上的实验：读入彼此答案后隐状态显著靠拢、共享线性子空间外方差骤降；**单条共享答案就能完成大部分对齐**（即使最终答案早已一致）；稀疏字典里标注为「私有」的特征并不稳定跟随这些变化——「私有」标签的价值存疑。对多 agent 系统设计（10.7 节）的含义：基于隐状态分割的通信/隔离方案，其「隔离」声明需要直接检验表征，而非信任方法标签
+
+1046. **arXiv 2612.49042：Asking or Confirming?——agent 的澄清问题菜单其实是确认框（2026-12-30）** — [Asking or Confirming?](https://arxiv.org/abs/2612.49042)：LLM agent 面对模糊请求常抛出选择题菜单，而选项是 agent 自己写的、常把自己的偏好放第一位并标「推荐」。2.1 万个真实澄清问题的日志分析：**开发者 59% 直接选第一项**，通用用户只有 33%（46% 输入别的、21% 不答）。更扎心的是用户模拟器：真人经常跳出菜单（开发者 17%、普通用户 34% 自己输入或弃答），而三个 Claude 模型扮演用户时跳出率**最高 4%**——模拟用户的「配合偏差」主要来自从不离开菜单，而非偏爱首选项。所有用 LLM 模拟用户做的 agent 评测（尤其涉及澄清交互的）都要校准这个偏差：**模拟器不是无偏人类，是过度顺从的用户**。与 10.8 节评测方法的「模拟用户」条目连读
+
+1047. **「How LLMs work」可视化指南（HN 751 分）+ Shrooms.md（HN 403 分）：AI 民间工程的两个方向** — [How LLMs work, an intuitive and visual guide](https://jonathanlhuang.com/) 是今日 HN 最高分 AI 帖：面向非技术读者的直观 LLM 原理长文，适合做团队入门材料；[Shrooms.md](https://github.com/xraymemory/shrooms.md) 则反方向走——给 agent 注入「心理状态」的实验性 prompt 集（403 分、131 评论），把「给 agent 服药」的娱乐性文体套在 agent 行为工程上，与 12-30 的 agent 民间实验一脉相承。同日 HN 热帖的 arXiv 论文 [When Models Prefer What Humans Strongly Reject](https://arxiv.org/abs/2612.40127)（HN 100 分，12-24 提交）在开放域修订任务上测量模型与人类偏好分歧。从入门科普到 prompt 民间偏方再到偏好分歧测量：**AI 使用侧的实践知识正在三层同时积累**
+
 ## 10.11 Key Takeaways
 
 ### The Frontier is Moving Fast
